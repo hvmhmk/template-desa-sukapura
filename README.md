@@ -1,26 +1,36 @@
-# Template Desa Sukapura (Blogger)
+# Template Desa Pasirsalam (Blogger)
 
-Template Blogger tampilan portal desa (adaptasi desain web desa Jenne Maeja), dengan:
+Template Blogger tampilan portal desa, data disesuaikan dengan website Desa Pasirsalam (Kecamatan Mangunreja, Kabupaten Tasikmalaya), warna mengikuti logo Kabupaten Tasikmalaya (Sukapura Ngadaun Ngora).
 
-- Semua data dikosongkan, tanpa halaman login
-- Warna mengikuti logo Kabupaten Tasikmalaya (Sukapura Ngadaun Ngora):
-  - Hijau `#1B7A43` (warna utama)
-  - Kuning emas `#E6A817` (aksen)
-  - Biru `#1F5FA8` (Galunggung)
-  - Hitam & putih
-- Bagian: topbar, navbar, running text, hero, menu layanan (Bansos, Surat Online, BUMDES, Pengaduan, PBB), berita terbaru (otomatis dari postingan Blogger), telp penting, laporan warga, map desa, statistik penduduk, pendidikan, kepala desa, album desa, aparatur desa, footer.
+## Data yang sudah terisi (sesuai desapasirsalam.vercel.app)
+
+- Sambutan selamat datang
+- Infografis statistik: 6 Dusun, 6 RW, 33 RT, 5.982 KK, 2.992 laki-laki, 2.991 perempuan, 5.983 penduduk
+- Pekerjaan mayoritas: 603 Mengurus Rumah Tangga
+- Pendidikan terakhir mayoritas: 937 Tamat SD/Sederajat
+- Kelompok usia mayoritas: 361 Lansia Awal (46-55 Tahun)
+- Kondisi kesehatan: Meningkat
+- Kepala Desa: Ajang Sobihin, Sekretaris Desa: Hendrawan Sutardi
+- Daftar kedusunan: Sangali, Barukai, Cibogo, Pasirsalam, Cikeler, Sukalebar
+
+## Warna (Logo Kab. Tasikmalaya)
+
+- Hijau `#1B7A43` (utama)
+- Kuning emas `#E6A817` (aksen)
+- Biru `#1F5FA8` (Galunggung)
+- Hitam & putih
 
 ## Cara pasang di Blogger
 
-1. Buka **Blogger → Tema**.
-2. Klik panah dropdown di samping "Sesuaikan" → **Pulihkan** (Restore).
-3. Upload file `template-desa-sukapura.xml`.
-4. Klik **Tata Letak** untuk mengganti logo dan mengisi widget.
-5. Buat postingan biasa — otomatis tampil di panel Berita Terbaru.
+1. Buka **Blogger -> Tema**.
+2. Klik panah dropdown di samping "Sesuaikan" -> **Pulihkan** (Restore).
+3. Upload file `template-desa-pasirsalam.xml`.
+4. Buat postingan biasa - otomatis tampil di panel Berita Terbaru.
 
-## Yang perlu diganti
+## Yang masih perlu diganti
 
-- Logo placeholder di header (Tata Letak → edit header, atau ganti URL gambar di tema)
-- Nama aparatur, nomor telepon, angka statistik (masih kosong / tanda "-")
-- Foto album dan foto kepala desa
-- Kotak peta desa (bisa diganti embed Google Maps)
+- Logo desa (edit URL gambar pada bagian header)
+- Nomor telepon penting (masih kosong)
+- Foto album, foto kepala desa, dan foto aparatur
+- Nama aparatur selain kepala desa dan sekretaris desa
+- Kotak peta desa (ganti dengan embed Google Maps)

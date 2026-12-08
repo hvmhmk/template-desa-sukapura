@@ -1,27 +1,25 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<html b:layoutsVersion='3' b:defaultwidgetversion='2' b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
-<meta charset="UTF-8" />
-<meta content='width=device-width, initial-scale=1.0' name='viewport' />
+<meta content='width=device-width, initial-scale=1.0' name='viewport'/>
 <title><data:blog.pageTitle/></title>
-<b:include data='blog' name='all-head-content' />
+<b:include data='blog' name='all-head-content'/>
 <b:skin><![CDATA[
 /*
 -----------------------------------------------
 Blogger Template Style
-Name:     Desa Sukapura
-Designer: Template Desa Sukapura (adaptasi tampilan portal desa)
+Name:     Desa Pasirsalam
+Designer: Adaptasi tampilan portal desa
 Warna dasar: Logo Kabupaten Tasikmalaya (Sukapura Ngadaun Ngora)
 -----------------------------------------------
+START OF STYLE */
+
+/* VARIABLE DEFINITIONS
+<Variable name="keycolor" description="Warna Utama" type="color" default="#1B7A43" value="#1B7A43"/>
+<Variable name="body.background" description="Latar Halaman" type="color" default="#F4F5F7" value="#F4F5F7"/>
 */
-/* ====== VARIABEL WARNA (Logo Kab. Tasikmalaya) ====== */
-/*
-<Variable name="primaryColor" description="Hijau (kehidupan)" type="color" default="#1B7A43" value="#1B7A43"/>
-<Variable name="accentColor" description="Kuning Emas (gilang gemilang)" type="color" default="#E6A817" value="#E6A817"/>
-<Variable name="blueColor" description="Biru (Galunggung)" type="color" default="#1F5FA8" value="#1F5FA8"/>
-<Variable name="darkColor" description="Hitam (kekal & abadi)" type="color" default="#1A1A1A" value="#1A1A1A"/>
-*/
+
 :root {
   --green: #1B7A43;
   --green-dark: #12592F;
@@ -29,7 +27,6 @@ Warna dasar: Logo Kabupaten Tasikmalaya (Sukapura Ngadaun Ngora)
   --gold-light: #F7D774;
   --blue: #1F5FA8;
   --black: #1A1A1A;
-  --white: #FFFFFF;
   --gray: #F4F5F7;
   --text: #333333;
 }
@@ -39,14 +36,14 @@ a { text-decoration: none; color: var(--blue); }
 img { max-width: 100%; }
 .container { width: 92%; max-width: 1100px; margin: 0 auto; }
 
-/* ====== TOPBAR ====== */
+/* TOPBAR */
 .topbar { background: var(--green-dark); color: #fff; font-size: 13px; padding: 6px 0; }
 .topbar .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
 .topbar a { color: var(--gold-light); }
 
-/* ====== HEADER ====== */
+/* HEADER */
 .header-wrap { background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.08); position: sticky; top: 0; z-index: 50; }
-.header-wrap .container { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; gap: 12px; }
+.header-wrap .container { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; gap: 12px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand img { width: 52px; height: 52px; border-radius: 50%; background: var(--gray); border: 2px solid var(--gold); }
 .brand-text .brand-title { font-size: 18px; font-weight: 700; color: var(--green); }
@@ -55,22 +52,25 @@ nav.main-nav ul { list-style: none; display: flex; gap: 4px; flex-wrap: wrap; }
 nav.main-nav a { display: block; padding: 8px 14px; color: var(--black); font-weight: 600; font-size: 14px; border-radius: 6px; }
 nav.main-nav a:hover { background: var(--green); color: #fff; }
 
-/* ====== RUNNING TEXT ====== */
+/* RUNNING TEXT */
 .marquee-wrap { background: var(--gold); padding: 8px 0; overflow: hidden; }
-.marquee-wrap .container { color: var(--black); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.marquee-wrap .container { color: var(--black); font-weight: 600; font-size: 14px; }
 
-/* ====== HERO / SLIDER ====== */
+/* HERO */
 .hero { background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%); color: #fff; padding: 48px 0; text-align: center; }
-.hero h1 { font-size: 30px; margin-bottom: 10px; }
+.hero h1 { font-size: 28px; margin-bottom: 14px; }
 .hero h1 span { color: var(--gold); }
-.hero p { max-width: 640px; margin: 0 auto 18px; opacity: .9; }
+.hero p { max-width: 720px; margin: 0 auto 18px; opacity: .92; font-size: 14.5px; }
 .btn { display: inline-block; background: var(--gold); color: var(--black); font-weight: 700; padding: 10px 24px; border-radius: 30px; }
 .btn:hover { background: var(--gold-light); }
 
-/* ====== MENU PILIHAN (LAYANAN) ====== */
+/* SECTION TITLE */
 .section-title { text-align: center; margin: 34px 0 18px; }
 .section-title h2 { font-size: 22px; color: var(--green); text-transform: uppercase; }
 .section-title .bar { width: 70px; height: 4px; background: var(--gold); margin: 8px auto 0; border-radius: 4px; }
+.section-desc { text-align: center; max-width: 760px; margin: 0 auto 20px; font-size: 13.5px; color: #666; }
+
+/* MENU LAYANAN */
 .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
 .service-card { background: #fff; border-top: 4px solid var(--gold); border-radius: 10px; padding: 22px 14px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.07); transition: .2s; }
 .service-card:hover { transform: translateY(-4px); }
@@ -78,38 +78,47 @@ nav.main-nav a:hover { background: var(--green); color: #fff; }
 .service-card h3 { font-size: 15px; color: var(--blue); margin-bottom: 6px; }
 .service-card p { font-size: 12.5px; color: #666; }
 
-/* ====== KONTEN 2 KOLOM ====== */
+/* KONTEN 2 KOLOM */
 .content-split { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; margin: 26px 0; }
 @media (max-width: 780px) { .content-split { grid-template-columns: 1fr; } }
-.panel { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 18px; }
+.panel { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 18px; margin-bottom: 16px; }
 .panel h3.panel-title { background: var(--green); color: #fff; margin: -18px -18px 16px; padding: 12px 18px; font-size: 15px; border-radius: 10px 10px 0 0; }
 .post-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #ddd; }
 .post-item .thumb { width: 90px; height: 66px; background: var(--gray); border-radius: 6px; flex: none; }
 .post-item h4 a { color: var(--black); font-size: 14.5px; }
 .post-item .meta { font-size: 12px; color: var(--gold); font-weight: 600; }
+.post-item p { font-size: 13px; color: #555; }
 
-/* ====== STATISTIK / COUNTER ====== */
+/* STATISTIK */
 .stats-band { background: var(--blue); color: #fff; padding: 34px 0; }
 .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; text-align: center; }
 .stat-box { background: rgba(255,255,255,.12); border-radius: 10px; padding: 18px 8px; }
 .stat-box h3 { font-size: 28px; color: var(--gold); }
 .stat-box p { font-size: 13px; }
+.stat-box.light { background: var(--gray); color: var(--text); }
+.stat-box.light h3 { color: var(--green); }
 
-/* ====== PROFIL KEPALA DESA ====== */
-.kades-wrap { display: flex; gap: 20px; align-items: center; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 22px; margin: 26px 0; }
+/* INFOGRAFIS */
+.info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 10px 0 26px; }
+.info-card { background: #fff; border-left: 4px solid var(--gold); border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 16px; }
+.info-card h3 { color: var(--green); font-size: 26px; }
+.info-card p { font-size: 13px; color: #555; }
+.health-badge { display: inline-block; background: var(--green); color: #fff; font-weight: 700; padding: 8px 22px; border-radius: 30px; font-size: 14px; }
+
+/* KEPALA DESA */
+.kades-wrap { display: flex; gap: 20px; align-items: center; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 22px; margin: 26px 0; flex-wrap: wrap; }
 .kades-wrap .photo { width: 140px; height: 170px; background: var(--gray); border: 3px solid var(--gold); border-radius: 10px; flex: none; }
 .kades-wrap h3 { color: var(--green); font-size: 19px; }
 .kades-wrap .role { color: var(--blue); font-weight: 600; font-size: 13px; margin-bottom: 8px; }
 .kades-wrap blockquote { font-style: italic; color: #555; border-left: 4px solid var(--gold); padding-left: 12px; }
 
-/* ====== TABEL & WIDGET ====== */
+/* TABEL */
 table.phone-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 table.phone-table th { background: var(--green); color: #fff; padding: 8px; text-align: left; }
 table.phone-table td { padding: 7px 8px; border-bottom: 1px solid #eee; }
 table.phone-table tr:nth-child(even) { background: var(--gray); }
-.map-box { background: var(--gray); border-radius: 8px; height: 200px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 13px; }
 
-/* ====== ALBUM & APARATUR ====== */
+/* ALBUM & APARATUR */
 .album-grid, .people-grid { display: grid; gap: 14px; }
 .album-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
 .people-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
@@ -119,13 +128,14 @@ table.phone-table tr:nth-child(even) { background: var(--gray); }
 .person-card h4 { font-size: 14px; color: var(--black); }
 .person-card p { font-size: 12px; color: var(--blue); }
 
-/* ====== FOOTER ====== */
+/* FOOTER */
 footer.site-footer { background: var(--green-dark); color: #dfe; margin-top: 34px; }
 footer.site-footer .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; padding: 30px 0; }
 footer.site-footer h4 { color: var(--gold); margin-bottom: 10px; font-size: 15px; }
 footer.site-footer a { color: #dfe; }
 footer.site-footer .copy { background: var(--black); text-align: center; font-size: 13px; padding: 10px 0; }
 footer.site-footer .copy span { color: var(--gold); }
+/* END OF STYLE */
 ]]></b:skin>
 </head>
 
@@ -134,8 +144,8 @@ footer.site-footer .copy span { color: var(--gold); }
 <!-- TOPBAR -->
 <div class='topbar'>
   <div class='container'>
-    <span>Portal Resmi Desa Sukapura &#8212; Kecamatan Sukapura, Kabupaten Tasikmalaya</span>
-    <span><a href='#'> Kontak </a> | <a href='#'> PPID </a></span>
+    <span>Portal Resmi Desa Pasirsalam &#8212; Kecamatan Mangunreja, Kabupaten Tasikmalaya</span>
+    <span><a href='#kontak'>Kontak</a> | <a href='#layanan'>Layanan</a></span>
   </div>
 </div>
 
@@ -143,20 +153,20 @@ footer.site-footer .copy span { color: var(--gold); }
 <div class='header-wrap'>
   <div class='container'>
     <div class='brand'>
-      <img alt='Logo Desa' src='https://via.placeholder.com/100/1B7A43/FFFFFF?text=LOGO'/>
+      <img alt='Logo Desa Pasirsalam' src='data:image/svg+xml;utf8,&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;100&quot; height=&quot;100&quot;&gt;&lt;circle cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;48&quot; fill=&quot;%231B7A43&quot;/&gt;&lt;text x=&quot;50&quot; y=&quot;58&quot; text-anchor=&quot;middle&quot; fill=&quot;white&quot; font-size=&quot;28&quot; font-family=&quot;Arial&quot;&gt;PS&lt;/text&gt;&lt;/svg&gt;'/>
       <div class='brand-text'>
-        <div class='brand-title'>DESA SUKAPURA</div>
-        <div class='brand-sub'>Sukapura Ngadaun Ngora</div>
+        <div class='brand-title'>DESA PASIRSALAM</div>
+        <div class='brand-sub'>Kecamatan Mangunreja &#8212; Sukapura Ngadaun Ngora</div>
       </div>
     </div>
     <nav class='main-nav'>
       <ul>
         <li><a href='/'>Beranda</a></li>
-        <li><a href='#'>Profil Desa</a></li>
-        <li><a href='#'>Berita</a></li>
-        <li><a href='#'>Layanan</a></li>
-        <li><a href='#'>Aparatur</a></li>
-        <li><a href='#'>Kontak</a></li>
+        <li><a href='#profil'>Profil</a></li>
+        <li><a href='#statistik'>Statistik</a></li>
+        <li><a href='#berita'>Berita</a></li>
+        <li><a href='#aparatur'>Aparatur</a></li>
+        <li><a href='#kontak'>Kontak</a></li>
       </ul>
     </nav>
   </div>
@@ -164,19 +174,79 @@ footer.site-footer .copy span { color: var(--gold); }
 
 <!-- RUNNING TEXT -->
 <div class='marquee-wrap'>
-  <div class='container'>&#9654; Selamat Datang di Website Resmi Desa Sukapura, Kecamatan Sukapura, Kabupaten Tasikmalaya &#8212; Layanan Informasi Desa Melayani dengan Sepenuh Hati</div>
+  <div class='container'>&#9654; Selamat Datang di Website Resmi Desa Pasirsalam &#8212; Sumber Informasi Aktual dan Terperbaru langsung dari Pemerintah Desa Pasirsalam, Kecamatan Mangunreja, Kabupaten Tasikmalaya</div>
 </div>
 
-<!-- HERO -->
-<section class='hero'>
+<!-- HERO / SAMBUTAN -->
+<section class='hero' id='profil'>
   <div class='container'>
-    <h1>Selamat Datang di <span>Website Resmi Desa Sukapura</span></h1>
-    <p>Media informasi resmi Pemerintah Desa Sukapura &#8212; Kecamatan Sukapura, Kabupaten Tasikmalaya, Provinsi Jawa Barat.</p>
-    <a class='btn' href='#berita'>Berita Terbaru</a>
+    <h1>Selamat Datang di <span>Website Desa Kami</span></h1>
+    <p>Kami senang Anda sudah berkunjung ke website desa kami, semoga melalui situs web ini kami dapat memberikan segala informasi yang aktual dan terperbarui langsung dari Desa kami. Situs web ini merupakan salah satu wujud dari komitmen pemerintah Desa, pada pentingnya komunikasi dan transparansi publik.</p>
+    <a class='btn' href='#statistik'>Lihat Statistik Desa</a>
   </div>
 </section>
 
-<!-- MENU PILIHAN / LAYANAN -->
+<!-- INFOGRAFIS STATISTIK -->
+<section class='container' id='statistik'>
+  <div class='section-title'>
+    <h2>Infografis Data Statistik Desa Pasirsalam</h2>
+    <div class='bar'></div>
+  </div>
+  <div class='info-row'>
+    <div class='info-card'><h3>6</h3><p>Jumlah Dusun</p></div>
+    <div class='info-card'><h3>6</h3><p>Jumlah RW</p></div>
+    <div class='info-card'><h3>33</h3><p>Jumlah RT</p></div>
+    <div class='info-card'><h3>5.982</h3><p>Jumlah KK</p></div>
+  </div>
+  <div class='stats-band'>
+    <div class='container'>
+      <div class='stats-grid'>
+        <div class='stat-box'><h3>2.992</h3><p>Laki-Laki</p></div>
+        <div class='stat-box'><h3>2.991</h3><p>Perempuan</p></div>
+        <div class='stat-box'><h3>5.983</h3><p>Penduduk</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEKERJAAN / PENDIDIKAN / USIA / KESEHATAN -->
+<section class='container'>
+  <div class='section-title'>
+    <h2>Pekerjaan Warga</h2>
+    <div class='bar'></div>
+  </div>
+  <p class='section-desc'>Berikut adalah beberapa jenis pekerjaan mayoritas warga di Desa Pasirsalam. Berdasarkan data tersebut, mayoritas warga Desa Pasirsalam berprofesi sebagai:</p>
+  <div class='stats-grid'>
+    <div class='stat-box light'><h3>603</h3><p>Mengurus Rumah Tangga</p></div>
+  </div>
+
+  <div class='section-title'>
+    <h2>Pendidikan Warga</h2>
+    <div class='bar'></div>
+  </div>
+  <p class='section-desc'>Berikut adalah data pendidikan terakhir mayoritas warga Desa Pasirsalam. Berdasarkan data tersebut, mayoritas warga Desa Pasirsalam memiliki pendidikan terakhir di tingkat:</p>
+  <div class='stats-grid'>
+    <div class='stat-box light'><h3>937</h3><p>Tamat SD / Sederajat</p></div>
+  </div>
+
+  <div class='section-title'>
+    <h2>Kelompok Usia Warga</h2>
+    <div class='bar'></div>
+  </div>
+  <p class='section-desc'>Berikut adalah data kelompok umur mayoritas warga Desa Pasirsalam. Berdasarkan data tersebut, mayoritas warga Desa Pasirsalam berada di kelompok umur:</p>
+  <div class='stats-grid'>
+    <div class='stat-box light'><h3>361</h3><p>Lansia Awal (46-55 Tahun)</p></div>
+  </div>
+
+  <div class='section-title'>
+    <h2>Kesehatan Warga</h2>
+    <div class='bar'></div>
+  </div>
+  <p class='section-desc'>Berikut adalah data sarana dan prasarana kesehatan di Desa Pasirsalam. Berdasarkan data tersebut, perkembangan kondisi kesehatan masyarakat Desa Pasirsalam:</p>
+  <div style='text-align:center;margin-bottom:26px;'><span class='health-badge'>Meningkat</span></div>
+</section>
+
+<!-- MENU LAYANAN -->
 <section class='container' id='layanan'>
   <div class='section-title'>
     <h2>Menu Pilihan Layanan</h2>
@@ -216,7 +286,7 @@ footer.site-footer .copy span { color: var(--gold); }
   <div class='panel'>
     <h3 class='panel-title'>&#128240; BERITA TERBARU</h3>
     <b:section class='blog-posts' id='main' showaddelement='no'>
-      <b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog'>
+      <b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog' version='2'>
         <b:includable id='main'>
           <b:loop values='data:posts' var='post'>
             <article class='post-item'>
@@ -224,16 +294,17 @@ footer.site-footer .copy span { color: var(--gold); }
               <div>
                 <h4><a expr:href='data:post.url'><data:post.title/></a></h4>
                 <div class='meta'><data:post.date/></div>
-                <p><data:post.snippet/></p>
+                <p><data:post.snippets.short/></p>
               </div>
             </article>
           </b:loop>
-          <b:include name='nextprev'/>
-        </b:includable>
-        <b:includable id='nextprev'>
           <div style='margin-top:14px;text-align:center;'>
-            <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#8592; Sebelumnya</a></b:if>
-            <b:if cond='data:olderPageUrl'> | <a expr:href='data:olderPageUrl'>Berikutnya &#8594;</a></b:if>
+            <b:if cond='data:newerPageUrl'>
+              <a expr:href='data:newerPageUrl'>&#8592; Sebelumnya</a>
+            </b:if>
+            <b:if cond='data:olderPageUrl'>
+              <a expr:href='data:olderPageUrl'>Berikutnya &#8594;</a>
+            </b:if>
           </div>
         </b:includable>
       </b:widget>
@@ -241,44 +312,27 @@ footer.site-footer .copy span { color: var(--gold); }
   </div>
 
   <aside>
-    <div class='panel' style='margin-bottom:16px;'>
+    <div class='panel'>
+      <h3 class='panel-title'>&#127963; PROFIL SINGKAT</h3>
+      <p style='font-size:13px;'>
+        Desa Pasirsalam terdiri dari <strong>6 kedusunan</strong>: Dusun Sangali, Dusun Barukai, Dusun Cibogo, Dusun Pasirsalam, Dusun Cikeler, dan Dusun Sukalebar &#8212; dengan 6 RW dan 33 RT.
+      </p>
+    </div>
+    <div class='panel'>
       <h3 class='panel-title'>&#128222; TELP PENTING</h3>
       <table class='phone-table'>
         <tr><th>Nama Instansi</th><th>Telepon</th></tr>
-        <tr><td>Kepala Desa</td><td>----------</td></tr>
-        <tr><td>Sekretaris Desa</td><td>----------</td></tr>
+        <tr><td>Kantor Desa</td><td>----------</td></tr>
         <tr><td>Bidan Desa</td><td>----------</td></tr>
         <tr><td>Babinsa Desa</td><td>----------</td></tr>
         <tr><td>Linmas Desa</td><td>----------</td></tr>
       </table>
     </div>
-    <div class='panel' style='margin-bottom:16px;'>
-      <h3 class='panel-title'>&#128683; LAPORAN WARGA</h3>
-      <p style='font-size:13px;'><strong>Tidak ada laporan</strong></p>
-      <p style='font-size:12.5px;color:#777;'>Belum ada laporan pengaduan warga yang masuk.</p>
-    </div>
     <div class='panel'>
       <h3 class='panel-title'>&#128506; MAP DESA</h3>
-      <div class='map-box'>Peta Desa (kosong)</div>
+      <div style='background:var(--gray);border-radius:8px;height:200px;display:flex;align-items:center;justify-content:center;color:#999;font-size:13px;'>Peta Desa (ganti dengan embed Google Maps)</div>
     </div>
   </aside>
-</section>
-
-<!-- STATISTIK PENDUDUK -->
-<section class='stats-band'>
-  <div class='container'>
-    <div style='text-align:center;margin-bottom:18px;'>
-      <h2 style='font-size:20px;'>STATISTIK PENDUDUK</h2>
-    </div>
-    <div class='stats-grid'>
-      <div class='stat-box'><h3>-</h3><p>BAYI</p></div>
-      <div class='stat-box'><h3>-</h3><p>BALITA</p></div>
-      <div class='stat-box'><h3>-</h3><p>ANAK-ANAK</p></div>
-      <div class='stat-box'><h3>-</h3><p>REMAJA</p></div>
-      <div class='stat-box'><h3>-</h3><p>DEWASA</p></div>
-      <div class='stat-box'><h3>-</h3><p>LANSIA</p></div>
-    </div>
-  </div>
 </section>
 
 <!-- KEPALA DESA -->
@@ -286,25 +340,10 @@ footer.site-footer .copy span { color: var(--gold); }
   <div class='kades-wrap'>
     <div class='photo'></div>
     <div>
-      <h3>Nama Kepala Desa</h3>
-      <div class='role'>Kepala Desa Sukapura</div>
-      <blockquote>&#8220;Motto atau sambutan kepala desa dapat diisi di sini.&#8221;</blockquote>
+      <h3>AJANG SOBIHIN</h3>
+      <div class='role'>Kepala Desa Pasirsalam</div>
+      <blockquote>&#8220;Melalui website ini, pemerintah desa berkomitmen menjalin komunikasi dan transparansi publik kepada seluruh warga Desa Pasirsalam.&#8221;</blockquote>
     </div>
-  </div>
-</section>
-
-<!-- PENDIDIKAN -->
-<section class='container'>
-  <div class='section-title'>
-    <h2>Pendidikan</h2>
-    <div class='bar'></div>
-  </div>
-  <div class='stats-grid'>
-    <div class='stat-box' style='background:var(--gray);color:var(--text);'><h3 style='color:var(--green);'>-</h3><p>Tamat SD / Sederajat</p></div>
-    <div class='stat-box' style='background:var(--gray);color:var(--text);'><h3 style='color:var(--green);'>-</h3><p>SLTP / Sederajat</p></div>
-    <div class='stat-box' style='background:var(--gray);color:var(--text);'><h3 style='color:var(--green);'>-</h3><p>SLTA / Sederajat</p></div>
-    <div class='stat-box' style='background:var(--gray);color:var(--text);'><h3 style='color:var(--green);'>-</h3><p>Diploma / Sarjana</p></div>
-    <div class='stat-box' style='background:var(--gray);color:var(--text);'><h3 style='color:var(--green);'>-</h3><p>Tidak / Belum Sekolah</p></div>
   </div>
 </section>
 
@@ -323,34 +362,34 @@ footer.site-footer .copy span { color: var(--gold); }
 </section>
 
 <!-- APARATUR DESA -->
-<section class='container'>
+<section class='container' id='aparatur'>
   <div class='section-title'>
     <h2>Aparatur Desa</h2>
     <div class='bar'></div>
   </div>
   <div class='people-grid'>
-    <div class='person-card'><div class='ava'></div><h4>Nama Aparatur</h4><p>Kepala Desa</p></div>
-    <div class='person-card'><div class='ava'></div><h4>Nama Aparatur</h4><p>Sekretaris Desa</p></div>
+    <div class='person-card'><div class='ava'></div><h4>Ajang Sobihin</h4><p>Kepala Desa</p></div>
+    <div class='person-card'><div class='ava'></div><h4>Hendrawan Sutardi</h4><p>Sekretaris Desa</p></div>
     <div class='person-card'><div class='ava'></div><h4>Nama Aparatur</h4><p>Kasi Pemerintahan</p></div>
     <div class='person-card'><div class='ava'></div><h4>Nama Aparatur</h4><p>Kaur Umum</p></div>
-    <div class='person-card'><div class='ava'></div><h4>Nama Aparatur</h4><p>Kasi Kesra</p></div>
+    <div class='person-card'><div class='ava'></div><h4>Nama Aparatur</h4><p>Kasi Kesejahteraan</p></div>
   </div>
 </section>
 
 <!-- FOOTER -->
-<footer class='site-footer'>
+<footer class='site-footer' id='kontak'>
   <div class='container footer-grid'>
     <div>
       <h4>Tentang Desa</h4>
-      <p style='font-size:13px;'>Website resmi Pemerintah Desa Sukapura, Kecamatan Sukapura, Kabupaten Tasikmalaya, Provinsi Jawa Barat.</p>
+      <p style='font-size:13px;'>Website resmi Pemerintah Desa Pasirsalam, Kecamatan Mangunreja, Kabupaten Tasikmalaya, Provinsi Jawa Barat.</p>
     </div>
     <div>
       <h4>Tautan</h4>
-      <p style='font-size:13px;'><a href='#'>Profil Desa</a><br/><a href='#'>Aparatur Desa</a><br/><a href='#'>Layanan Online</a></p>
+      <p style='font-size:13px;'><a href='#profil'>Profil Desa</a><br/><a href='#statistik'>Statistik Desa</a><br/><a href='#aparatur'>Aparatur Desa</a></p>
     </div>
     <div>
       <h4>Kontak</h4>
-      <p style='font-size:13px;'>Alamat: ................<br/>Telepon: .................<br/>Email: ..................</p>
+      <p style='font-size:13px;'>Kantor Desa Pasirsalam<br/>Kecamatan Mangunreja, Kab. Tasikmalaya<br/>Kode Pos 46462</p>
     </div>
   </div>
   <div class='copy'>&#169; <data:blog.title/> &#8212; <span>Sukapura Ngadaun Ngora</span> | Kabupaten Tasikmalaya</div>
