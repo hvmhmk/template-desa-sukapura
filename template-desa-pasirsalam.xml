@@ -217,6 +217,7 @@ footer.site-footer .copy span { color: var(--gold); }
   <div class='container'>
     <h1>Selamat Datang di <span>Website Desa Kami</span></h1>
     <p>Kami senang Anda sudah berkunjung ke website desa kami, semoga melalui situs web ini kami dapat memberikan segala informasi yang aktual dan terperbarui langsung dari Desa kami. Situs web ini merupakan salah satu wujud dari komitmen pemerintah Desa, pada pentingnya komunikasi dan transparansi publik.</p>
+    <a class='btn' href='/p/statistik-desa.html'>Lihat Statistik Desa</a>
   </div>
 </section>
 
@@ -306,7 +307,7 @@ footer.site-footer .copy span { color: var(--gold); }
                     <a class='slide' expr:href='data:post.url'>
                       <div class='slide-img'>
                         <b:if cond='data:post.featuredImage'>
-                          <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 600, &quot;16:9&quot;)'/>
+                          <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 600, "16:9")'/>
                         <b:else/>
                           <div class='slide-bg'>
                             <div class='slide-bg-inner'>
@@ -333,7 +334,7 @@ footer.site-footer .copy span { color: var(--gold); }
             <b:loop values='data:posts' var='post'>
               <article class='post-item'>
                 <b:if cond='data:post.featuredImage'>
-                  <div class='thumb'><img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 200, &quot;4:3&quot;)'/></div>
+                  <div class='thumb'><img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 200, "4:3")'/></div>
                 </b:if>
                 <div class='post-item-body'>
                   <h4><a expr:href='data:post.url'><data:post.title/></a></h4>
