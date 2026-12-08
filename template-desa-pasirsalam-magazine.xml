@@ -85,6 +85,13 @@ nav.main-nav a:hover { background: var(--gold); color: var(--black); }
 .news-card .nc-body h3 { font-size: 15px; line-height: 1.4; color: var(--black); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .news-card:hover .nc-body h3 { color: var(--green); }
 .news-card .nc-date { font-size: 11.5px; color: var(--blue); font-weight: 600; margin-top: auto; }
+.news-grid .news-card:first-child { grid-column: 1 / -1; flex-direction: row; }
+.news-grid .news-card:first-child .nc-img { height: auto; min-height: 260px; flex: 1; }
+.news-grid .news-card:first-child .nc-body { flex: 1; justify-content: center; padding: 20px 22px; }
+.news-grid .news-card:first-child .nc-body h3 { font-size: 21px; -webkit-line-clamp: 3; }
+.news-grid .news-card:first-child .nc-tag { background: var(--blue); color: #fff; }
+.news-grid .news-card:first-child .nc-date { font-size: 13px; }
+@media (max-width: 600px) { .news-grid .news-card:first-child { flex-direction: column; } .news-grid .news-card:first-child .nc-img { min-height: 180px; } .news-grid .news-card:first-child .nc-body h3 { font-size: 16px; } }
 .pagination { margin-top: 16px; text-align: center; }
 
 /* JUDUL SISI */
@@ -209,48 +216,22 @@ footer.site-footer .copy span { color: var(--gold); }
             </article>
           </b:loop>
         <b:else/>
-          <b:loop index='i' values='data:posts' var='post'>
-            <b:if cond='data:i == 0'>
-              <a class='featured' expr:href='data:post.url'>
-                <div class='featured-img'>
+          <div class='news-grid'>
+            <b:loop values='data:posts' var='post'>
+              <a class='news-card' expr:href='data:post.url'>
+                <div class='nc-img'>
                   <b:if cond='data:post.featuredImage'>
-                    <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 1000, "16:9")'/>
+                    <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 700, "16:9")'/>
                   <b:else/>
-                    <div class='featured-bg'>
-                      <div class='featured-bg-inner'>
-                        <div class='bg-icon'>&#127956;</div>
-                        <div class='bg-name'>DESA PASIRSALAM</div>
-                        <div class='bg-sub'>KEC. MANGUNREJA &#8212; KAB. TASIKMALAYA</div>
-                      </div>
-                    </div>
+                    <div class='nc-bg'>DESA PASIRSALAM</div>
                   </b:if>
                 </div>
-                <div class='featured-caption'>
-                  <span class='f-tag'>UTAMA</span>
-                  <h2><data:post.title/></h2>
-                  <span class='f-date'><data:post.date/></span>
+                <div class='nc-body'>
+                  <span class='nc-tag'>BERITA</span>
+                  <h3><data:post.title/></h3>
+                  <span class='nc-date'><data:post.date/></span>
                 </div>
               </a>
-            </b:if>
-          </b:loop>
-          <div class='news-grid'>
-            <b:loop index='i' values='data:posts' var='post'>
-              <b:if cond='data:i != 0'>
-                <a class='news-card' expr:href='data:post.url'>
-                  <div class='nc-img'>
-                    <b:if cond='data:post.featuredImage'>
-                      <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 500, "16:9")'/>
-                    <b:else/>
-                      <div class='nc-bg'>DESA PASIRSALAM</div>
-                    </b:if>
-                  </div>
-                  <div class='nc-body'>
-                    <span class='nc-tag'>BERITA</span>
-                    <h3><data:post.title/></h3>
-                    <span class='nc-date'><data:post.date/></span>
-                  </div>
-                </a>
-              </b:if>
             </b:loop>
           </div>
         </b:if>
