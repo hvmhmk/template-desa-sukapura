@@ -175,7 +175,7 @@ footer.site-footer .copy span { color: var(--gold); }
         <li><a href='/p/profil-desa.html'>Profil</a></li>
         <li><a href='/p/statistik-desa.html'>Statistik</a></li>
         <li><a href='#berita'>Berita</a></li>
-        <li><a href='/p/aparatur-desa.html'>Aparatur</a></li>
+        <li><a href='/p/perangkat-desa.html'>Perangkat Desa</a></li>
         <li><a href='#kontak'>Kontak</a></li>
       </ul>
     </nav>
@@ -332,13 +332,13 @@ footer.site-footer .copy span { color: var(--gold); }
 <!-- ====== APARATUR (WIDGET - edit lewat Tata Letak) ====== -->
 <section class='container' id='aparatur'>
   <div class='section-title'>
-    <h2>Aparatur Desa</h2>
+    <h2>Perangkat Desa</h2>
     <div class='bar'></div>
   </div>
   <b:section class='panel aparatur-widget' id='aparatur-section' maxwidgets='2' showaddelement='yes'>
-    <b:widget id='HTML40' locked='false' title='Daftar Aparatur Desa' type='HTML' version='2'>
+    <b:widget id='HTML40' locked='false' title='Daftar Perangkat Desa' type='HTML' version='2'>
       <b:widget-settings>
-        <b:widget-setting name='content'>&lt;div class="people-grid"&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Ajang Sobihin&lt;/h4&gt;&lt;p&gt;Kepala Desa&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Hendrawan Sutardi&lt;/h4&gt;&lt;p&gt;Sekretaris Desa&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Nama Aparatur&lt;/h4&gt;&lt;p&gt;Kasi Pemerintahan&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Nama Aparatur&lt;/h4&gt;&lt;p&gt;Kaur Umum&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Nama Aparatur&lt;/h4&gt;&lt;p&gt;Kasi Kesejahteraan&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</b:widget-setting>
+        <b:widget-setting name='content'>&lt;div class="people-grid"&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Ajang Sobihin&lt;/h4&gt;&lt;p&gt;Kepala Desa&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Hendrawan Sutardi&lt;/h4&gt;&lt;p&gt;Sekretaris Desa&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Nama Perangkat&lt;/h4&gt;&lt;p&gt;Kasi Pemerintahan&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Nama Perangkat&lt;/h4&gt;&lt;p&gt;Kaur Umum&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Nama Perangkat&lt;/h4&gt;&lt;p&gt;Kasi Kesejahteraan&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</b:widget-setting>
       </b:widget-settings>
     </b:widget>
   </b:section>
@@ -368,7 +368,7 @@ footer.site-footer .copy span { color: var(--gold); }
     </div>
     <div>
       <h4>Tautan</h4>
-      <p style='font-size:13px;'><a href='#profil'>Profil Desa</a><br/><a href='#statistik'>Statistik Desa</a><br/><a href='#aparatur'>Aparatur Desa</a><br/><a href='#kontak'>Kontak</a></p>
+      <p style='font-size:13px;'><a href='#profil'>Profil Desa</a><br/><a href='#statistik'>Statistik Desa</a><br/><a href='/p/perangkat-desa.html'>Perangkat Desa</a><br/><a href='#kontak'>Kontak</a></p>
     </div>
     <div>
       <h4>Halaman</h4>
