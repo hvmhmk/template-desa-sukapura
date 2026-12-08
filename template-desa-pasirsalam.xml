@@ -139,31 +139,34 @@ table.phone-table tr:nth-child(even) { background: var(--gray); }
 .person-card h4 { font-size: 14px; color: var(--black); }
 .person-card p { font-size: 12px; color: var(--blue); }
 
-/* SLIDER BERITA */
-#featured-slider { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.14); background: var(--gray); }
-.slide { display: none; position: relative; height: 250px; cursor: pointer; }
-.slide.active { display: block; animation: slideFade .7s; }
-@keyframes slideFade { from { opacity: .25; } to { opacity: 1; } }
+/* SLIDER BERITA (carousel multi-kartu) */
+#featured-slider { position: relative; }
+.slider-viewport { position: relative; border-radius: 12px; overflow: hidden; }
+.slider-track { display: flex; gap: 12px; transition: transform .55s ease; }
+.slide { flex: 0 0 calc((100% - 24px) / 3); display: flex; flex-direction: column; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.09); text-decoration: none; color: var(--text); }
+.slide-img { position: relative; height: 140px; flex: none; }
 .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .slide-bg { width: 100%; height: 100%; background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 45%, var(--blue) 100%); position: relative; overflow: hidden; }
-.slide-bg::before { content: ''; position: absolute; width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,.08); top: -60px; right: -40px; }
-.slide-bg::after { content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%; background: rgba(230,168,23,.18); bottom: -110px; left: -70px; }
+.slide-bg::before { content: ''; position: absolute; width: 140px; height: 140px; border-radius: 50%; background: rgba(255,255,255,.08); top: -40px; right: -30px; }
+.slide-bg::after { content: ''; position: absolute; width: 170px; height: 170px; border-radius: 50%; background: rgba(230,168,23,.18); bottom: -70px; left: -50px; }
 .slide-bg-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; z-index: 2; }
-.slide-bg-inner .bg-icon { font-size: 34px; margin-bottom: 6px; }
-.slide-bg-inner .bg-name { font-size: 18px; font-weight: 700; letter-spacing: 2px; }
-.slide-bg-inner .bg-sub { font-size: 12px; color: var(--gold-light); letter-spacing: 1px; margin-top: 4px; }
-.slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 6; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.85); color: var(--black); border: 0; font-size: 13px; line-height: 26px; text-align: center; cursor: pointer; user-select: none; transition: .2s; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.slide-bg-inner .bg-icon { font-size: 26px; margin-bottom: 4px; }
+.slide-bg-inner .bg-name { font-size: 14px; font-weight: 700; letter-spacing: 1px; }
+.slide-bg-inner .bg-sub { font-size: 9.5px; color: var(--gold-light); letter-spacing: 1px; margin-top: 3px; }
+.slide-info { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
+.slide-tag { align-self: flex-start; background: var(--gold); color: var(--black); font-size: 10px; font-weight: 700; padding: 2px 10px; border-radius: 10px; letter-spacing: 1px; }
+.slide-info h3 { font-size: 13.5px; line-height: 1.4; color: var(--black); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 38px; }
+.slide:hover .slide-info h3 { color: var(--green); }
+.slide-date { font-size: 11.5px; color: var(--blue); font-weight: 600; }
+.slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 6; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.9); color: var(--black); border: 0; font-size: 13px; line-height: 26px; text-align: center; cursor: pointer; user-select: none; transition: .2s; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .slider-arrow:hover { background: var(--gold); }
 .slider-arrow.prev { left: 10px; }
 .slider-arrow.next { right: 10px; }
-.slide-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 18px 14px; background: linear-gradient(transparent, rgba(0,0,0,.78)); color: #fff; text-decoration: none; display: block; }
-.slide-tag { display: inline-block; background: var(--gold); color: var(--black); font-size: 11px; font-weight: 700; padding: 2px 12px; border-radius: 12px; margin-bottom: 6px; letter-spacing: 1px; }
-.slide-caption h3 { font-size: 16px; margin-bottom: 2px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.slide-date { font-size: 12.5px; color: var(--gold-light); }
-.slider-dots { position: absolute; top: 14px; right: 16px; z-index: 5; }
-.slider-dots .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.55); margin-left: 6px; cursor: pointer; transition: .2s; }
-.slider-dots .dot.active { background: var(--gold); transform: scale(1.25); }
-@media (max-width: 600px) { .slide { height: 180px; } .slide-caption h3 { font-size: 13.5px; } .slide-bg-inner .bg-name { font-size: 15px; } .slider-arrow { width: 22px; height: 22px; line-height: 22px; font-size: 11px; } }
+.slider-dots { position: absolute; bottom: 10px; right: 14px; z-index: 5; }
+.slider-dots .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: rgba(0,0,0,.25); margin-left: 5px; cursor: pointer; transition: .2s; }
+.slider-dots .dot.active { background: var(--green); transform: scale(1.3); }
+@media (max-width: 780px) { .slide { flex-basis: calc((100% - 12px) / 2); } }
+@media (max-width: 600px) { .slide { flex-basis: 100%; } .slide-img { height: 160px; } .slider-arrow { width: 22px; height: 22px; line-height: 22px; font-size: 11px; } .slider-dots { bottom: 8px; right: 10px; } }
 
 /* KONTAK FORM */
 .contact-form-name, .contact-form-email, .contact-form-email-message { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 14px; margin-bottom: 10px; background: #fff; }
@@ -290,29 +293,35 @@ footer.site-footer .copy span { color: var(--gold); }
           <b:else/>
             <b:if cond='data:view.isHomepage'>
               <div id='featured-slider' style='display:none;'>
-                <b:loop values='data:posts' var='post'>
-                  <div class='slide' expr:data-url='data:post.url'>
-                    <b:if cond='data:post.featuredImage'>
-                      <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 1000, "16:9")'/>
-                    <b:else/>
-                      <div class='slide-bg'>
-                        <div class='slide-bg-inner'>
-                          <div class='bg-icon'>&#127956;</div>
-                          <div class='bg-name'>DESA PASIRSALAM</div>
-                          <div class='bg-sub'>KECAMATAN MANGUNREJA &#8212; KABUPATEN TASIKMALAYA</div>
+                <div class='slider-viewport'>
+                  <div class='slider-track'>
+                    <b:loop values='data:posts' var='post'>
+                      <a class='slide' expr:href='data:post.url'>
+                        <div class='slide-img'>
+                          <b:if cond='data:post.featuredImage'>
+                            <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 600, "16:9")'/>
+                          <b:else/>
+                            <div class='slide-bg'>
+                              <div class='slide-bg-inner'>
+                                <div class='bg-icon'>&#127956;</div>
+                                <div class='bg-name'>DESA PASIRSALAM</div>
+                                <div class='bg-sub'>KEC. MANGUNREJA</div>
+                              </div>
+                            </div>
+                          </b:if>
                         </div>
-                      </div>
-                    </b:if>
-                    <a class='slide-caption' expr:href='data:post.url'>
-                      <span class='slide-tag'>BERITA</span>
-                      <h3><data:post.title/></h3>
-                      <span class='slide-date'><data:post.date/></span>
-                    </a>
+                        <div class='slide-info'>
+                          <span class='slide-tag'>BERITA</span>
+                          <h3><data:post.title/></h3>
+                          <span class='slide-date'><data:post.date/></span>
+                        </div>
+                      </a>
+                    </b:loop>
                   </div>
-                </b:loop>
-                <div class='slider-dots'></div>
-                <button class='slider-arrow prev' type='button' onclick='sliderPrev()'>&#10094;</button>
-                <button class='slider-arrow next' type='button' onclick='sliderNext()'>&#10095;</button>
+                  <div class='slider-dots'></div>
+                  <button class='slider-arrow prev' type='button' onclick='sliderPrev()'>&#10094;</button>
+                  <button class='slider-arrow next' type='button' onclick='sliderNext()'>&#10095;</button>
+                </div>
               </div>
             </b:if>
             <b:loop values='data:posts' var='post'>
@@ -342,30 +351,51 @@ footer.site-footer .copy span { color: var(--gold); }
             var slot = document.getElementById('slider-slot');
             if (slot) { slot.appendChild(s); }
             s.style.display = 'block';
-            var slides = s.querySelectorAll('.slide');
-            if (!slides.length) { s.style.display = 'none'; return; }
+            var track = s.querySelector('.slider-track');
+            var cards = s.querySelectorAll('.slide');
             var dotsWrap = s.querySelector('.slider-dots');
-            var idx = 0;
-            for (var i = 0; i < slides.length; i++) {
-              (function(n){
-                var d = document.createElement('span');
-                d.className = 'dot' + (n === 0 ? ' active' : '');
-                d.setAttribute('onclick', 'sliderShow(' + n + ')');
-                dotsWrap.appendChild(d);
-                slides[n].setAttribute('onclick', "location.href=this.dataset.url");
-              })(i);
+            if (!cards.length) { s.style.display = 'none'; return; }
+            var idx = 0, perView = 3, pages = 1, timer = null;
+            function calcPerView(){
+              var w = window.innerWidth || document.documentElement.clientWidth;
+              if (w <= 600) return 1;
+              if (w <= 780) return 2;
+              return 3;
             }
-            slides[0].className += ' active';
-            window.sliderShow = function(n){
-              slides[idx].className = slides[idx].className.replace(' active', '');
-              dotsWrap.children[idx].className = 'dot';
-              idx = (n + slides.length) % slides.length;
-              slides[idx].className += ' active';
-              dotsWrap.children[idx].className = 'dot active';
-            };
-            window.sliderPrev = function(){ window.sliderShow(idx - 1); };
-            window.sliderNext = function(){ window.sliderShow(idx + 1); };
-            setInterval(function(){ window.sliderNext(); }, 5000);
+            function buildDots(){
+              perView = calcPerView();
+              pages = Math.ceil(cards.length / perView);
+              idx = 0;
+              dotsWrap.innerHTML = '';
+              for (var i = 0; i < pages; i++) {
+                (function(n){
+                  var d = document.createElement('span');
+                  d.className = 'dot' + (n === 0 ? ' active' : '');
+                  d.setAttribute('onclick', 'sliderShow(' + n + ')');
+                  dotsWrap.appendChild(d);
+                })(i);
+              }
+              show(0);
+            }
+            function show(n){
+              idx = (n + pages) % pages;
+              track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+              var dots = dotsWrap.children;
+              for (var i = 0; i < dots.length; i++) {
+                dots[i].className = 'dot' + (i === idx ? ' active' : '');
+              }
+            }
+            window.sliderShow = function(n){ show(n); };
+            window.sliderPrev = function(){ show(idx - 1); };
+            window.sliderNext = function(){ show(idx + 1); };
+            function auto(){ timer = setInterval(function(){ show(idx + 1); }, 5000); }
+            window.addEventListener('resize', function(){
+              clearInterval(timer);
+              buildDots();
+              auto();
+            });
+            buildDots();
+            auto();
           })();
           //]]>
           </script>
