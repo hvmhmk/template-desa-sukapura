@@ -57,7 +57,7 @@ nav.main-nav a:hover { background: var(--green); color: #fff; }
 .marquee-wrap .container { color: var(--black); font-weight: 600; font-size: 14px; }
 
 /* HERO */
-.hero { background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%); color: #fff; padding: 48px 0; text-align: center; }
+.hero { background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%); color: #fff; padding: 44px 0; text-align: center; }
 .hero h1 { font-size: 28px; margin-bottom: 14px; }
 .hero h1 span { color: var(--gold); }
 .hero p { max-width: 720px; margin: 0 auto 18px; opacity: .92; font-size: 14.5px; }
@@ -68,21 +68,15 @@ nav.main-nav a:hover { background: var(--green); color: #fff; }
 .section-title { text-align: center; margin: 34px 0 18px; }
 .section-title h2 { font-size: 22px; color: var(--green); text-transform: uppercase; }
 .section-title .bar { width: 70px; height: 4px; background: var(--gold); margin: 8px auto 0; border-radius: 4px; }
-.section-desc { text-align: center; max-width: 760px; margin: 0 auto 20px; font-size: 13.5px; color: #666; }
 
-/* MENU LAYANAN */
-.service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
-.service-card { background: #fff; border-top: 4px solid var(--gold); border-radius: 10px; padding: 22px 14px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.07); transition: .2s; }
-.service-card:hover { transform: translateY(-4px); }
-.service-card .icon { width: 58px; height: 58px; margin: 0 auto 10px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; }
-.service-card h3 { font-size: 15px; color: var(--blue); margin-bottom: 6px; }
-.service-card p { font-size: 12.5px; color: #666; }
+/* WIDGET PANEL */
+.panel { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 18px; margin-bottom: 16px; }
+.panel h3.panel-title { background: var(--green); color: #fff; margin: -18px -18px 16px; padding: 12px 18px; font-size: 15px; border-radius: 10px 10px 0 0; }
+.widget .title, .widget h2 { background: var(--green); color: #fff; margin: 0 0 14px; padding: 12px 18px; font-size: 15px; border-radius: 10px 10px 0 0; }
 
 /* KONTEN 2 KOLOM */
 .content-split { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; margin: 26px 0; }
 @media (max-width: 780px) { .content-split { grid-template-columns: 1fr; } }
-.panel { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 18px; margin-bottom: 16px; }
-.panel h3.panel-title { background: var(--green); color: #fff; margin: -18px -18px 16px; padding: 12px 18px; font-size: 15px; border-radius: 10px 10px 0 0; }
 .post-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #ddd; }
 .post-item .thumb { width: 90px; height: 66px; background: var(--gray); border-radius: 6px; flex: none; }
 .post-item h4 a { color: var(--black); font-size: 14.5px; }
@@ -90,15 +84,13 @@ nav.main-nav a:hover { background: var(--green); color: #fff; }
 .post-item p { font-size: 13px; color: #555; }
 
 /* STATISTIK */
-.stats-band { background: var(--blue); color: #fff; padding: 34px 0; }
+.stats-band { background: var(--blue); color: #fff; padding: 34px 0; margin: 10px 0 26px; }
 .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; text-align: center; }
 .stat-box { background: rgba(255,255,255,.12); border-radius: 10px; padding: 18px 8px; }
 .stat-box h3 { font-size: 28px; color: var(--gold); }
 .stat-box p { font-size: 13px; }
 .stat-box.light { background: var(--gray); color: var(--text); }
 .stat-box.light h3 { color: var(--green); }
-
-/* INFOGRAFIS */
 .info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 10px 0 26px; }
 .info-card { background: #fff; border-left: 4px solid var(--gold); border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 16px; }
 .info-card h3 { color: var(--green); font-size: 26px; }
@@ -111,6 +103,14 @@ nav.main-nav a:hover { background: var(--green); color: #fff; }
 .kades-wrap h3 { color: var(--green); font-size: 19px; }
 .kades-wrap .role { color: var(--blue); font-weight: 600; font-size: 13px; margin-bottom: 8px; }
 .kades-wrap blockquote { font-style: italic; color: #555; border-left: 4px solid var(--gold); padding-left: 12px; }
+
+/* MENU LAYANAN */
+.service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.service-card { background: #fff; border-top: 4px solid var(--gold); border-radius: 10px; padding: 22px 14px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.07); transition: .2s; }
+.service-card:hover { transform: translateY(-4px); }
+.service-card .icon { width: 58px; height: 58px; margin: 0 auto 10px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+.service-card h3 { font-size: 15px; color: var(--blue); margin-bottom: 6px; }
+.service-card p { font-size: 12.5px; color: #666; }
 
 /* TABEL */
 table.phone-table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -186,64 +186,34 @@ footer.site-footer .copy span { color: var(--gold); }
   </div>
 </section>
 
-<!-- INFOGRAFIS STATISTIK -->
+<!-- ====== PROFIL (WIDGET - edit lewat Tata Letak) ====== -->
+<section class='container'>
+  <div class='section-title'>
+    <h2>Profil Desa</h2>
+    <div class='bar'></div>
+  </div>
+  <b:section class='panel profil-widget' id='profil-section' maxwidgets='2' showaddelement='yes'>
+    <b:widget id='HTML10' locked='false' title='Profil Desa Pasirsalam' type='HTML' version='2'>
+      <b:widget-settings>
+        <b:widget-setting name='content'>&lt;h3 style="color:#1F5FA8"&gt;Kepala Desa Pasirsalam&lt;/h3&gt;&lt;p&gt;Desa Pasirsalam Kecamatan Mangunreja dipimpin oleh Bapak &lt;strong&gt;Ajang Sobihin&lt;/strong&gt; dibantu Bapak &lt;strong&gt;Hendrawan Sutardi&lt;/strong&gt; sebagai Sekretaris Desa.&lt;/p&gt;&lt;p&gt;Desa Pasirsalam terdiri dari &lt;strong&gt;6 kedusunan&lt;/strong&gt; yaitu Dusun Sangali, Dusun Barukai, Dusun Cibogo, Dusun Pasirsalam, Dusun Cikeler, dan Dusun Sukalebar, serta terdiri dari 6 RW dan 33 RT.&lt;/p&gt;</b:widget-setting>
+      </b:widget-settings>
+    </b:widget>
+  </b:section>
+</section>
+
+<!-- ====== STATISTIK (WIDGET - edit lewat Tata Letak) ====== -->
 <section class='container' id='statistik'>
   <div class='section-title'>
     <h2>Infografis Data Statistik Desa Pasirsalam</h2>
     <div class='bar'></div>
   </div>
-  <div class='info-row'>
-    <div class='info-card'><h3>6</h3><p>Jumlah Dusun</p></div>
-    <div class='info-card'><h3>6</h3><p>Jumlah RW</p></div>
-    <div class='info-card'><h3>33</h3><p>Jumlah RT</p></div>
-    <div class='info-card'><h3>5.982</h3><p>Jumlah KK</p></div>
-  </div>
-  <div class='stats-band'>
-    <div class='container'>
-      <div class='stats-grid'>
-        <div class='stat-box'><h3>2.992</h3><p>Laki-Laki</p></div>
-        <div class='stat-box'><h3>2.991</h3><p>Perempuan</p></div>
-        <div class='stat-box'><h3>5.983</h3><p>Penduduk</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PEKERJAAN / PENDIDIKAN / USIA / KESEHATAN -->
-<section class='container'>
-  <div class='section-title'>
-    <h2>Pekerjaan Warga</h2>
-    <div class='bar'></div>
-  </div>
-  <p class='section-desc'>Berikut adalah beberapa jenis pekerjaan mayoritas warga di Desa Pasirsalam. Berdasarkan data tersebut, mayoritas warga Desa Pasirsalam berprofesi sebagai:</p>
-  <div class='stats-grid'>
-    <div class='stat-box light'><h3>603</h3><p>Mengurus Rumah Tangga</p></div>
-  </div>
-
-  <div class='section-title'>
-    <h2>Pendidikan Warga</h2>
-    <div class='bar'></div>
-  </div>
-  <p class='section-desc'>Berikut adalah data pendidikan terakhir mayoritas warga Desa Pasirsalam. Berdasarkan data tersebut, mayoritas warga Desa Pasirsalam memiliki pendidikan terakhir di tingkat:</p>
-  <div class='stats-grid'>
-    <div class='stat-box light'><h3>937</h3><p>Tamat SD / Sederajat</p></div>
-  </div>
-
-  <div class='section-title'>
-    <h2>Kelompok Usia Warga</h2>
-    <div class='bar'></div>
-  </div>
-  <p class='section-desc'>Berikut adalah data kelompok umur mayoritas warga Desa Pasirsalam. Berdasarkan data tersebut, mayoritas warga Desa Pasirsalam berada di kelompok umur:</p>
-  <div class='stats-grid'>
-    <div class='stat-box light'><h3>361</h3><p>Lansia Awal (46-55 Tahun)</p></div>
-  </div>
-
-  <div class='section-title'>
-    <h2>Kesehatan Warga</h2>
-    <div class='bar'></div>
-  </div>
-  <p class='section-desc'>Berikut adalah data sarana dan prasarana kesehatan di Desa Pasirsalam. Berdasarkan data tersebut, perkembangan kondisi kesehatan masyarakat Desa Pasirsalam:</p>
-  <div style='text-align:center;margin-bottom:26px;'><span class='health-badge'>Meningkat</span></div>
+  <b:section class='panel statistik-widget' id='statistik-section' maxwidgets='2' showaddelement='yes'>
+    <b:widget id='HTML20' locked='false' title='Data Statistik Desa' type='HTML' version='2'>
+      <b:widget-settings>
+        <b:widget-setting name='content'>&lt;div class="info-row"&gt;&lt;div class="info-card"&gt;&lt;h3&gt;6&lt;/h3&gt;&lt;p&gt;Jumlah Dusun&lt;/p&gt;&lt;/div&gt;&lt;div class="info-card"&gt;&lt;h3&gt;6&lt;/h3&gt;&lt;p&gt;Jumlah RW&lt;/p&gt;&lt;/div&gt;&lt;div class="info-card"&gt;&lt;h3&gt;33&lt;/h3&gt;&lt;p&gt;Jumlah RT&lt;/p&gt;&lt;/div&gt;&lt;div class="info-card"&gt;&lt;h3&gt;5.982&lt;/h3&gt;&lt;p&gt;Jumlah KK&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="stats-band"&gt;&lt;div class="container"&gt;&lt;div class="stats-grid"&gt;&lt;div class="stat-box"&gt;&lt;h3&gt;2.992&lt;/h3&gt;&lt;p&gt;Laki-Laki&lt;/p&gt;&lt;/div&gt;&lt;div class="stat-box"&gt;&lt;h3&gt;2.991&lt;/h3&gt;&lt;p&gt;Perempuan&lt;/p&gt;&lt;/div&gt;&lt;div class="stat-box"&gt;&lt;h3&gt;5.983&lt;/h3&gt;&lt;p&gt;Penduduk&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Pekerjaan mayoritas:&lt;/strong&gt; 603 warga mengurus rumah tangga.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Pendidikan terakhir mayoritas:&lt;/strong&gt; 937 tamat SD / sederajat.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Kelompok usia mayoritas:&lt;/strong&gt; 361 warga lansia awal (46-55 tahun).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Kondisi kesehatan:&lt;/strong&gt; &lt;span class="health-badge"&gt;Meningkat&lt;/span&gt;&lt;/p&gt;</b:widget-setting>
+      </b:widget-settings>
+    </b:widget>
+  </b:section>
 </section>
 
 <!-- MENU LAYANAN -->
@@ -281,7 +251,7 @@ footer.site-footer .copy span { color: var(--gold); }
   </div>
 </section>
 
-<!-- BERITA + SIDEBAR -->
+<!-- ====== BERITA (postingan Blogger, otomatis) + SIDEBAR ====== -->
 <section class='container content-split' id='berita'>
   <div class='panel'>
     <h3 class='panel-title'>&#128240; BERITA TERBARU</h3>
@@ -312,26 +282,18 @@ footer.site-footer .copy span { color: var(--gold); }
   </div>
 
   <aside>
-    <div class='panel'>
-      <h3 class='panel-title'>&#127963; PROFIL SINGKAT</h3>
-      <p style='font-size:13px;'>
-        Desa Pasirsalam terdiri dari <strong>6 kedusunan</strong>: Dusun Sangali, Dusun Barukai, Dusun Cibogo, Dusun Pasirsalam, Dusun Cikeler, dan Dusun Sukalebar &#8212; dengan 6 RW dan 33 RT.
-      </p>
-    </div>
-    <div class='panel'>
-      <h3 class='panel-title'>&#128222; TELP PENTING</h3>
-      <table class='phone-table'>
-        <tr><th>Nama Instansi</th><th>Telepon</th></tr>
-        <tr><td>Kantor Desa</td><td>----------</td></tr>
-        <tr><td>Bidan Desa</td><td>----------</td></tr>
-        <tr><td>Babinsa Desa</td><td>----------</td></tr>
-        <tr><td>Linmas Desa</td><td>----------</td></tr>
-      </table>
-    </div>
-    <div class='panel'>
-      <h3 class='panel-title'>&#128506; MAP DESA</h3>
-      <div style='background:var(--gray);border-radius:8px;height:200px;display:flex;align-items:center;justify-content:center;color:#999;font-size:13px;'>Peta Desa (ganti dengan embed Google Maps)</div>
-    </div>
+    <b:section class='sidebar' id='sidebar' showaddelement='yes'>
+      <b:widget id='HTML30' locked='false' title='Telp Penting' type='HTML' version='2'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>&lt;table class="phone-table"&gt;&lt;tr&gt;&lt;th&gt;Nama Instansi&lt;/th&gt;&lt;th&gt;Telepon&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Kantor Desa&lt;/td&gt;&lt;td&gt;----------&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Bidan Desa&lt;/td&gt;&lt;td&gt;----------&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Babinsa Desa&lt;/td&gt;&lt;td&gt;----------&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Linmas Desa&lt;/td&gt;&lt;td&gt;----------&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</b:widget-setting>
+        </b:widget-settings>
+      </b:widget>
+      <b:widget id='HTML31' locked='false' title='Map Desa' type='HTML' version='2'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>&lt;div style="background:#F4F5F7;border-radius:8px;height:200px;display:flex;align-items:center;justify-content:center;color:#999;font-size:13px;"&gt;Ganti dengan embed Google Maps&lt;/div&gt;</b:widget-setting>
+        </b:widget-settings>
+      </b:widget>
+    </b:section>
   </aside>
 </section>
 
@@ -347,37 +309,38 @@ footer.site-footer .copy span { color: var(--gold); }
   </div>
 </section>
 
-<!-- ALBUM DESA -->
-<section class='container'>
-  <div class='section-title'>
-    <h2>Album Desa</h2>
-    <div class='bar'></div>
-  </div>
-  <div class='album-grid'>
-    <div class='album-item'>Foto 1 (kosong)</div>
-    <div class='album-item'>Foto 2 (kosong)</div>
-    <div class='album-item'>Foto 3 (kosong)</div>
-    <div class='album-item'>Foto 4 (kosong)</div>
-  </div>
-</section>
-
-<!-- APARATUR DESA -->
+<!-- ====== APARATUR (WIDGET - edit lewat Tata Letak) ====== -->
 <section class='container' id='aparatur'>
   <div class='section-title'>
     <h2>Aparatur Desa</h2>
     <div class='bar'></div>
   </div>
-  <div class='people-grid'>
-    <div class='person-card'><div class='ava'></div><h4>Ajang Sobihin</h4><p>Kepala Desa</p></div>
-    <div class='person-card'><div class='ava'></div><h4>Hendrawan Sutardi</h4><p>Sekretaris Desa</p></div>
-    <div class='person-card'><div class='ava'></div><h4>Nama Aparatur</h4><p>Kasi Pemerintahan</p></div>
-    <div class='person-card'><div class='ava'></div><h4>Nama Aparatur</h4><p>Kaur Umum</p></div>
-    <div class='person-card'><div class='ava'></div><h4>Nama Aparatur</h4><p>Kasi Kesejahteraan</p></div>
+  <b:section class='panel aparatur-widget' id='aparatur-section' maxwidgets='2' showaddelement='yes'>
+    <b:widget id='HTML40' locked='false' title='Daftar Aparatur Desa' type='HTML' version='2'>
+      <b:widget-settings>
+        <b:widget-setting name='content'>&lt;div class="people-grid"&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Ajang Sobihin&lt;/h4&gt;&lt;p&gt;Kepala Desa&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Hendrawan Sutardi&lt;/h4&gt;&lt;p&gt;Sekretaris Desa&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Nama Aparatur&lt;/h4&gt;&lt;p&gt;Kasi Pemerintahan&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Nama Aparatur&lt;/h4&gt;&lt;p&gt;Kaur Umum&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Nama Aparatur&lt;/h4&gt;&lt;p&gt;Kasi Kesejahteraan&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</b:widget-setting>
+      </b:widget-settings>
+    </b:widget>
+  </b:section>
+</section>
+
+<!-- ====== KONTAK (WIDGET - edit lewat Tata Letak) ====== -->
+<section class='container' id='kontak'>
+  <div class='section-title'>
+    <h2>Kontak Desa</h2>
+    <div class='bar'></div>
   </div>
+  <b:section class='panel kontak-widget' id='kontak-section' maxwidgets='2' showaddelement='yes'>
+    <b:widget id='HTML50' locked='false' title='Kontak dan Alamat' type='HTML' version='2'>
+      <b:widget-settings>
+        <b:widget-setting name='content'>&lt;p&gt;&lt;strong&gt;Kantor Desa Pasirsalam&lt;/strong&gt;&lt;br/&gt;Kecamatan Mangunreja, Kabupaten Tasikmalaya&lt;br/&gt;Jawa Barat, Kode Pos 46462&lt;br/&gt;Telepon: ----------&lt;br/&gt;Email: ----------&lt;/p&gt;</b:widget-setting>
+      </b:widget-settings>
+    </b:widget>
+  </b:section>
 </section>
 
 <!-- FOOTER -->
-<footer class='site-footer' id='kontak'>
+<footer class='site-footer'>
   <div class='container footer-grid'>
     <div>
       <h4>Tentang Desa</h4>
@@ -385,11 +348,11 @@ footer.site-footer .copy span { color: var(--gold); }
     </div>
     <div>
       <h4>Tautan</h4>
-      <p style='font-size:13px;'><a href='#profil'>Profil Desa</a><br/><a href='#statistik'>Statistik Desa</a><br/><a href='#aparatur'>Aparatur Desa</a></p>
+      <p style='font-size:13px;'><a href='#profil'>Profil Desa</a><br/><a href='#statistik'>Statistik Desa</a><br/><a href='#aparatur'>Aparatur Desa</a><br/><a href='#kontak'>Kontak</a></p>
     </div>
     <div>
-      <h4>Kontak</h4>
-      <p style='font-size:13px;'>Kantor Desa Pasirsalam<br/>Kecamatan Mangunreja, Kab. Tasikmalaya<br/>Kode Pos 46462</p>
+      <h4>Halaman</h4>
+      <p style='font-size:13px;'>Kelola halaman tambahan melalui menu <b>Halaman</b> di dashboard Blogger.</p>
     </div>
   </div>
   <div class='copy'>&#169; <data:blog.title/> &#8212; <span>Sukapura Ngadaun Ngora</span> | Kabupaten Tasikmalaya</div>
