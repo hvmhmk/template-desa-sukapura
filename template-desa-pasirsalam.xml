@@ -164,7 +164,7 @@ footer.site-footer .copy span { color: var(--gold); }
 <div class='topbar'>
   <div class='container'>
     <span>Portal Resmi Desa Pasirsalam &#8212; Kecamatan Mangunreja, Kabupaten Tasikmalaya</span>
-    <span><a href='#kontak'>Kontak</a> | <a href='#layanan'>Layanan</a></span>
+    <span><a href='/p/kontak.html'>Kontak</a></span>
   </div>
 </div>
 
@@ -238,43 +238,6 @@ footer.site-footer .copy span { color: var(--gold); }
       </b:widget-settings>
     </b:widget>
   </b:section>
-</section>
-</b:if>
-
-<!-- MENU LAYANAN (hanya tampil di beranda) -->
-<b:if cond='data:view.isHomepage'>
-<section class='container' id='layanan'>
-  <div class='section-title'>
-    <h2>Menu Pilihan Layanan</h2>
-    <div class='bar'></div>
-  </div>
-  <div class='service-grid'>
-    <div class='service-card'>
-      <div class='icon'>&#128179;</div>
-      <h3>Bantuan Sosial</h3>
-      <p>Pengecekan penerima dana / sembako bansos</p>
-    </div>
-    <div class='service-card'>
-      <div class='icon'>&#128221;</div>
-      <h3>Surat Online</h3>
-      <p>Layanan persuratan secara online</p>
-    </div>
-    <div class='service-card'>
-      <div class='icon'>&#127970;</div>
-      <h3>BUMDES</h3>
-      <p>Badan Usaha Milik Desa</p>
-    </div>
-    <div class='service-card'>
-      <div class='icon'>&#128483;</div>
-      <h3>Fitur Pengaduan</h3>
-      <p>Layanan pengaduan warga secara online</p>
-    </div>
-    <div class='service-card'>
-      <div class='icon'>&#127969;</div>
-      <h3>Pajak PBB</h3>
-      <p>Pajak Bumi dan Bangunan Desa</p>
-    </div>
-  </div>
 </section>
 </b:if>
 
