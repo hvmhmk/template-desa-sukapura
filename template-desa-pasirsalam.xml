@@ -77,6 +77,7 @@ nav.main-nav a:hover { background: var(--green); color: #fff; }
 /* KONTEN 2 KOLOM */
 .content-split { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; margin: 26px 0; }
 @media (max-width: 780px) { .content-split { grid-template-columns: 1fr; } }
+.content-split > .panel:only-child { grid-column: 1 / -1; margin-top: 26px; }
 .post-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #ddd; }
 .post-item .thumb { width: 90px; height: 66px; background: var(--gray); border-radius: 6px; flex: none; }
 .post-item h4 a { color: var(--black); font-size: 14.5px; }
@@ -187,7 +188,8 @@ footer.site-footer .copy span { color: var(--gold); }
   <div class='container'>&#9654; Selamat Datang di Website Resmi Desa Pasirsalam &#8212; Sumber Informasi Aktual dan Terperbaru langsung dari Pemerintah Desa Pasirsalam, Kecamatan Mangunreja, Kabupaten Tasikmalaya</div>
 </div>
 
-<!-- HERO / SAMBUTAN -->
+<!-- HERO / SAMBUTAN (hanya tampil di beranda) -->
+<b:if cond='data:view.isHomepage'>
 <section class='hero' id='profil'>
   <div class='container'>
     <h1>Selamat Datang di <span>Website Desa Kami</span></h1>
@@ -195,8 +197,10 @@ footer.site-footer .copy span { color: var(--gold); }
     <a class='btn' href='#statistik'>Lihat Statistik Desa</a>
   </div>
 </section>
+</b:if>
 
-<!-- ====== PROFIL (WIDGET - edit lewat Tata Letak) ====== -->
+<!-- ====== PROFIL (WIDGET - edit lewat Tata Letak; hanya tampil di beranda) ====== -->
+<b:if cond='data:view.isHomepage'>
 <section class='container'>
   <div class='section-title'>
     <h2>Profil Desa</h2>
@@ -210,8 +214,10 @@ footer.site-footer .copy span { color: var(--gold); }
     </b:widget>
   </b:section>
 </section>
+</b:if>
 
 <!-- ====== STATISTIK (WIDGET - edit lewat Tata Letak) ====== -->
+<b:if cond='data:view.isHomepage'>
 <section class='container' id='statistik'>
   <div class='section-title'>
     <h2>Infografis Data Statistik Desa Pasirsalam</h2>
@@ -225,8 +231,10 @@ footer.site-footer .copy span { color: var(--gold); }
     </b:widget>
   </b:section>
 </section>
+</b:if>
 
-<!-- MENU LAYANAN -->
+<!-- MENU LAYANAN (hanya tampil di beranda) -->
+<b:if cond='data:view.isHomepage'>
 <section class='container' id='layanan'>
   <div class='section-title'>
     <h2>Menu Pilihan Layanan</h2>
@@ -260,11 +268,14 @@ footer.site-footer .copy span { color: var(--gold); }
     </div>
   </div>
 </section>
+</b:if>
 
-<!-- ====== BERITA (postingan Blogger, otomatis) + SIDEBAR ====== -->
+<!-- ====== BERITA + SIDEBAR (halaman tunggal tampil bersih tanpa section beranda) ====== -->
 <section class='container content-split' id='berita'>
   <div class='panel'>
-    <h3 class='panel-title'>&#128240; BERITA TERBARU</h3>
+    <b:if cond='data:view.isHomepage'>
+      <h3 class='panel-title'>&#128240; BERITA TERBARU</h3>
+    </b:if>
     <b:section class='blog-posts' id='main' showaddelement='no'>
       <b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog' version='2'>
         <b:includable id='main'>
@@ -301,6 +312,7 @@ footer.site-footer .copy span { color: var(--gold); }
     </b:section>
   </div>
 
+  <b:if cond='data:view.isHomepage'>
   <aside>
     <b:section class='sidebar' id='sidebar' showaddelement='yes'>
       <b:widget id='HTML30' locked='false' title='Telp Penting' type='HTML' version='2'>
@@ -315,9 +327,11 @@ footer.site-footer .copy span { color: var(--gold); }
       </b:widget>
     </b:section>
   </aside>
+  </b:if>
 </section>
 
-<!-- KEPALA DESA -->
+<!-- KEPALA DESA (hanya tampil di beranda) -->
+<b:if cond='data:view.isHomepage'>
 <section class='container'>
   <div class='kades-wrap'>
     <div class='photo'></div>
@@ -329,7 +343,7 @@ footer.site-footer .copy span { color: var(--gold); }
   </div>
 </section>
 
-<!-- ====== APARATUR (WIDGET - edit lewat Tata Letak) ====== -->
+<!-- ====== PERANGKAT DESA (WIDGET - edit lewat Tata Letak) ====== -->
 <section class='container' id='aparatur'>
   <div class='section-title'>
     <h2>Perangkat Desa</h2>
@@ -343,8 +357,10 @@ footer.site-footer .copy span { color: var(--gold); }
     </b:widget>
   </b:section>
 </section>
+</b:if>
 
 <!-- ====== KONTAK (WIDGET - edit lewat Tata Letak) ====== -->
+<b:if cond='data:view.isHomepage'>
 <section class='container' id='kontak'>
   <div class='section-title'>
     <h2>Kontak Desa</h2>
@@ -358,6 +374,7 @@ footer.site-footer .copy span { color: var(--gold); }
     </b:widget>
   </b:section>
 </section>
+</b:if>
 
 <!-- FOOTER -->
 <footer class='site-footer'>
@@ -368,7 +385,7 @@ footer.site-footer .copy span { color: var(--gold); }
     </div>
     <div>
       <h4>Tautan</h4>
-      <p style='font-size:13px;'><a href='#profil'>Profil Desa</a><br/><a href='#statistik'>Statistik Desa</a><br/><a href='/p/perangkat-desa.html'>Perangkat Desa</a><br/><a href='#kontak'>Kontak</a></p>
+      <p style='font-size:13px;'><a href='/p/profil-desa.html'>Profil Desa</a><br/><a href='/p/statistik-desa.html'>Statistik Desa</a><br/><a href='/p/perangkat-desa.html'>Perangkat Desa</a><br/><a href='/p/kontak-desa.html'>Kontak</a></p>
     </div>
     <div>
       <h4>Halaman</h4>
