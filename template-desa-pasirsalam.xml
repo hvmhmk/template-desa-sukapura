@@ -8,10 +8,18 @@
 <b:skin><![CDATA[
 /*
 -----------------------------------------------
-Template: Desa Pasirsalam (Rombakan v2)
-Warna: Logo Kabupaten Tasikmalaya (Sukapura Ngadaun Ngora)
+Blogger Template Style
+Name:     Desa Pasirsalam
+Designer: Adaptasi tampilan portal desa
+Warna dasar: Logo Kabupaten Tasikmalaya (Sukapura Ngadaun Ngora)
 -----------------------------------------------
 START OF STYLE */
+
+/* VARIABLE DEFINITIONS
+<Variable name="keycolor" description="Warna Utama" type="color" default="#1B7A43" value="#1B7A43"/>
+<Variable name="body.background" description="Latar Halaman" type="color" default="#F4F5F7" value="#F4F5F7"/>
+*/
+
 :root {
   --green: #1B7A43;
   --green-dark: #12592F;
@@ -44,7 +52,7 @@ nav.main-nav ul { list-style: none; display: flex; gap: 4px; flex-wrap: wrap; }
 nav.main-nav a { display: block; padding: 8px 14px; color: var(--black); font-weight: 600; font-size: 14px; border-radius: 6px; }
 nav.main-nav a:hover { background: var(--green); color: #fff; }
 
-/* MARQUEE */
+/* RUNNING TEXT */
 .marquee-wrap { background: var(--gold); padding: 8px 0; overflow: hidden; }
 .marquee-wrap .container { color: var(--black); font-weight: 600; font-size: 14px; }
 
@@ -61,16 +69,89 @@ nav.main-nav a:hover { background: var(--green); color: #fff; }
 .section-title h2 { font-size: 22px; color: var(--green); text-transform: uppercase; }
 .section-title .bar { width: 70px; height: 4px; background: var(--gold); margin: 8px auto 0; border-radius: 4px; }
 
-/* PANEL SERAGAM (semua blok memakai class ini) */
-.panel { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 18px; margin: 0 0 18px; }
-.panel-title { background: var(--green); color: #fff; margin: 0 0 14px; padding: 10px 14px; font-size: 15px; border-radius: 8px; display: block; }
+/* WIDGET PANEL */
+.panel { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 18px; margin-bottom: 16px; }
+.panel h3.panel-title { background: var(--green); color: #fff; margin: 0 0 14px; padding: 10px 14px; font-size: 15px; border-radius: 8px; }
+.widget .title, .widget h2 { background: var(--green); color: #fff; margin: 0 0 14px; padding: 10px 14px; font-size: 15px; border-radius: 8px; }
+.sidebar .widget { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 16px; margin-bottom: 16px; }
+.sidebar .widget iframe { display: block; width: 100%; border: 0; border-radius: 8px; }
+#sidebar-panel .widget { background: none; box-shadow: none; padding: 0; margin-bottom: 18px; }
+#sidebar-panel .widget:last-child { margin-bottom: 0; }
+#sidebar-panel .widget .title { margin: 0 0 14px; }
+#sidebar-panel iframe { display: block; width: 100%; border: 0; border-radius: 8px; }
+.sidebar table.phone-table { table-layout: fixed; }
 
-/* GRID 2 & 3 KOLOM SERAGAM */
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 0 0 18px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-@media (max-width: 780px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+/* KONTEN 2 KOLOM */
+.content-split { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; margin: 26px 0; }
+@media (max-width: 780px) { .content-split { grid-template-columns: 1fr; } }
+.content-split > .panel:only-child { grid-column: 1 / -1; margin-top: 26px; }
+.post-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #ddd; }
+.post-item:last-child { border-bottom: 0; }
+.post-item .thumb { width: 96px; height: 72px; border-radius: 6px; flex: none; overflow: hidden; }
+.post-item .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.post-item-body { flex: 1; min-width: 0; }
+.post-item h4 { margin: 0 0 3px; line-height: 1.4; }
+.post-item h4 a { color: var(--black); font-size: 14.5px; }
+.post-item h4 a:hover { color: var(--green); }
+.post-item .meta { font-size: 12px; color: var(--blue); font-weight: 600; margin-bottom: 4px; display: block; }
+.post-item p { font-size: 13px; color: #555; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }
+.post-full h4 { font-size: 22px; color: var(--green); margin-bottom: 4px; }
+.post-full .meta { font-size: 12px; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+.post-body { font-size: 14.5px; color: var(--text); overflow-wrap: break-word; }
+.post-body h3 { color: var(--blue); margin: 16px 0 8px; font-size: 17px; }
+.post-body h4 { color: var(--green); margin: 14px 0 6px; font-size: 15px; }
+.post-body table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.post-body table th, .post-body table td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+.post-body table th { background: var(--green); color: #fff; }
+.post-body table tr:nth-child(even) { background: var(--gray); }
+.post-body img { border-radius: 8px; margin: 8px 0; }
 
-/* SLIDER CAROUSEL */
+/* STATISTIK */
+.stats-band { background: var(--blue); color: #fff; padding: 34px 0; margin: 10px 0 26px; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; text-align: center; }
+.stat-box { background: rgba(255,255,255,.12); border-radius: 10px; padding: 18px 8px; }
+.stat-box h3 { font-size: 28px; color: var(--gold); }
+.stat-box p { font-size: 13px; }
+.stat-box.light { background: var(--gray); color: var(--text); }
+.stat-box.light h3 { color: var(--green); }
+.info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 10px 0 26px; }
+.info-card { background: #fff; border-left: 4px solid var(--gold); border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 16px; }
+.info-card h3 { color: var(--green); font-size: 26px; }
+.info-card p { font-size: 13px; color: #555; }
+.health-badge { display: inline-block; background: var(--green); color: #fff; font-weight: 700; padding: 8px 22px; border-radius: 30px; font-size: 14px; }
+
+/* KEPALA DESA */
+.kades-wrap { display: flex; gap: 20px; align-items: center; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 22px; margin: 26px 0; flex-wrap: wrap; }
+.kades-wrap .photo { width: 140px; height: 170px; background: var(--gray); border: 3px solid var(--gold); border-radius: 10px; flex: none; }
+.kades-wrap h3 { color: var(--green); font-size: 19px; }
+.kades-wrap .role { color: var(--blue); font-weight: 600; font-size: 13px; margin-bottom: 8px; }
+.kades-wrap blockquote { font-style: italic; color: #555; border-left: 4px solid var(--gold); padding-left: 12px; }
+
+/* MENU LAYANAN */
+.service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.service-card { background: #fff; border-top: 4px solid var(--gold); border-radius: 10px; padding: 22px 14px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.07); transition: .2s; }
+.service-card:hover { transform: translateY(-4px); }
+.service-card .icon { width: 58px; height: 58px; margin: 0 auto 10px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+.service-card h3 { font-size: 15px; color: var(--blue); margin-bottom: 6px; }
+.service-card p { font-size: 12.5px; color: #666; }
+
+/* TABEL */
+table.phone-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.phone-table th { background: var(--green); color: #fff; padding: 8px; text-align: left; }
+table.phone-table td { padding: 7px 8px; border-bottom: 1px solid #eee; }
+table.phone-table tr:nth-child(even) { background: var(--gray); }
+
+/* ALBUM & APARATUR */
+.album-grid, .people-grid { display: grid; gap: 14px; }
+.album-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.people-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.album-item { background: var(--gray); border-radius: 8px; height: 120px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 12px; }
+.person-card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 18px 10px; text-align: center; }
+.person-card .ava { width: 84px; height: 84px; background: var(--gray); border: 3px solid var(--green); border-radius: 50%; margin: 0 auto 10px; }
+.person-card h4 { font-size: 14px; color: var(--black); }
+.person-card p { font-size: 12px; color: var(--blue); }
+
+/* SLIDER BERITA (carousel multi-kartu) */
 #featured-slider { position: relative; }
 .slider-viewport { position: relative; border-radius: 12px; overflow: hidden; }
 .slider-track { display: flex; gap: 12px; transition: transform .55s ease; }
@@ -98,60 +179,6 @@ nav.main-nav a:hover { background: var(--green); color: #fff; }
 .slider-dots .dot.active { background: var(--green); transform: scale(1.3); }
 @media (max-width: 780px) { .slide { flex-basis: calc((100% - 12px) / 2); } }
 @media (max-width: 600px) { .slide { flex-basis: 100%; } .slide-img { height: 160px; } .slider-arrow { width: 22px; height: 22px; line-height: 22px; font-size: 11px; } .slider-dots { bottom: 8px; right: 10px; } }
-
-/* DAFTAR BERITA */
-.post-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #ddd; }
-.post-item:last-child { border-bottom: 0; }
-.post-item .thumb { width: 96px; height: 72px; border-radius: 6px; flex: none; overflow: hidden; }
-.post-item .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.post-item-body { flex: 1; min-width: 0; }
-.post-item h4 { margin: 0 0 3px; line-height: 1.4; }
-.post-item h4 a { color: var(--black); font-size: 14.5px; }
-.post-item h4 a:hover { color: var(--green); }
-.post-item .meta { font-size: 12px; color: var(--blue); font-weight: 600; margin-bottom: 4px; display: block; }
-.post-item p { font-size: 13px; color: #555; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }
-.pagination { margin-top: 14px; text-align: center; }
-
-/* HALAMAN TUNGGAL */
-.post-full h4 { font-size: 22px; color: var(--green); margin-bottom: 4px; }
-.post-full .meta { font-size: 12px; color: var(--blue); font-weight: 600; margin-bottom: 14px; display: block; }
-.post-body { font-size: 14.5px; color: var(--text); overflow-wrap: break-word; }
-.post-body h3 { color: var(--blue); margin: 16px 0 8px; font-size: 17px; }
-.post-body h4 { color: var(--green); margin: 14px 0 6px; font-size: 15px; }
-.post-body table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
-.post-body table th, .post-body table td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
-.post-body table th { background: var(--green); color: #fff; }
-.post-body table tr:nth-child(even) { background: var(--gray); }
-.post-body img { border-radius: 8px; margin: 8px 0; }
-
-/* STATISTIK */
-.info-card { background: #fff; border-left: 4px solid var(--gold); border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 16px; }
-.info-card h3 { color: var(--green); font-size: 26px; }
-.info-card p { font-size: 13px; color: #555; }
-.stats-band { background: var(--blue); color: #fff; padding: 26px 0; border-radius: 10px; margin-bottom: 6px; }
-.stat-box { background: rgba(255,255,255,.12); border-radius: 10px; padding: 14px 8px; text-align: center; }
-.stat-box h3 { font-size: 24px; color: var(--gold); }
-.stat-box p { font-size: 13px; }
-.health-badge { display: inline-block; background: var(--green); color: #fff; font-weight: 700; padding: 6px 18px; border-radius: 30px; font-size: 13px; }
-
-/* KEPALA DESA */
-.kades-wrap { display: flex; gap: 20px; align-items: center; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 22px; flex-wrap: wrap; }
-.kades-wrap .photo { width: 140px; height: 170px; background: var(--gray); border: 3px solid var(--gold); border-radius: 10px; flex: none; }
-.kades-wrap h3 { color: var(--green); font-size: 19px; }
-.kades-wrap .role { color: var(--blue); font-weight: 600; font-size: 13px; margin-bottom: 8px; }
-.kades-wrap blockquote { font-style: italic; color: #555; border-left: 4px solid var(--gold); padding-left: 12px; }
-
-/* TABEL */
-table.phone-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-table.phone-table th { background: var(--green); color: #fff; padding: 8px; text-align: left; }
-table.phone-table td { padding: 7px 8px; border-bottom: 1px solid #eee; }
-table.phone-table tr:nth-child(even) { background: var(--gray); }
-
-/* PERANGKAT DESA */
-.person-card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 18px 10px; text-align: center; }
-.person-card .ava { width: 84px; height: 84px; background: var(--gray); border: 3px solid var(--green); border-radius: 50%; margin: 0 auto 10px; }
-.person-card h4 { font-size: 14px; color: var(--black); }
-.person-card p { font-size: 12px; color: var(--blue); }
 
 /* KONTAK FORM */
 .contact-form-name, .contact-form-email, .contact-form-email-message { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 14px; margin-bottom: 10px; background: #fff; }
@@ -197,6 +224,7 @@ footer.site-footer .copy span { color: var(--gold); }
         <li><a href='/'>Beranda</a></li>
         <li><a href='/p/profil-desa.html'>Profil</a></li>
         <li><a href='/p/statistik-desa.html'>Statistik</a></li>
+        <li><a href='#berita'>Berita</a></li>
         <li><a href='/p/perangkat-desa.html'>Perangkat Desa</a></li>
         <li><a href='/p/kontak.html'>Kontak</a></li>
       </ul>
@@ -209,84 +237,59 @@ footer.site-footer .copy span { color: var(--gold); }
   <div class='container'>&#9654; Selamat Datang di Website Resmi Desa Pasirsalam &#8212; Sumber Informasi Aktual dan Terperbaru langsung dari Pemerintah Desa Pasirsalam, Kecamatan Mangunreja, Kabupaten Tasikmalaya</div>
 </div>
 
-<!-- ============ SECTION BERANDA (hanya di halaman utama) ============ -->
+<!-- HERO / SAMBUTAN (hanya tampil di beranda) -->
 <b:if cond='data:view.isHomepage'>
-
-<!-- HERO -->
-<section class='hero'>
+<section class='hero' id='profil'>
   <div class='container'>
     <h1>Selamat Datang di <span>Website Desa Kami</span></h1>
     <p>Kami senang Anda sudah berkunjung ke website desa kami, semoga melalui situs web ini kami dapat memberikan segala informasi yang aktual dan terperbarui langsung dari Desa kami. Situs web ini merupakan salah satu wujud dari komitmen pemerintah Desa, pada pentingnya komunikasi dan transparansi publik.</p>
-    <a class='btn' href='/p/statistik-desa.html'>Lihat Statistik Desa</a>
+    <a class='btn' href='#statistik'>Lihat Statistik Desa</a>
   </div>
 </section>
+</b:if>
 
-<!-- SLOT SLIDER -->
+<!-- SLOT SLIDER (slider berita dipindah ke sini oleh script) -->
+<b:if cond='data:view.isHomepage'>
 <div class='container' id='slider-slot' style='margin-top: 26px;'></div>
-
-<!-- INFOGRAFIS STATISTIK (edit angka di sini) -->
-<section class='container' id='statistik'>
-  <div class='section-title'>
-    <h2>Infografis Data Statistik Desa Pasirsalam</h2>
-    <div class='bar'></div>
-  </div>
-  <div class='grid-3' style='margin-bottom: 14px;'>
-    <div class='info-card'><h3>6</h3><p>Jumlah Dusun</p></div>
-    <div class='info-card'><h3>6</h3><p>Jumlah RW</p></div>
-    <div class='info-card'><h3>33</h3><p>Jumlah RT</p></div>
-    <div class='info-card'><h3>5.982</h3><p>Jumlah KK</p></div>
-    <div class='info-card'><h3>2.992</h3><p>Laki-Laki</p></div>
-    <div class='info-card'><h3>2.991</h3><p>Perempuan</p></div>
-  </div>
-  <div class='panel'>
-    <span class='panel-title'>Data Terkait Warga</span>
-    <p style='font-size:13.5px;'><strong>Penduduk:</strong> 5.983 jiwa &#160;|&#160; <strong>Pekerjaan mayoritas:</strong> 603 mengurus rumah tangga &#160;|&#160; <strong>Pendidikan terakhir mayoritas:</strong> 937 tamat SD/sederajat &#160;|&#160; <strong>Usia mayoritas:</strong> 361 lansia awal (46-55 th)</p>
-    <p style='font-size:13.5px;'><strong>Kondisi kesehatan:</strong> <span class='health-badge'>Meningkat</span></p>
-  </div>
-</section>
-
-<!-- PROFIL SINGKAT + KEPALA DESA -->
+</b:if>
+<b:if cond='data:view.isHomepage'>
 <section class='container'>
   <div class='section-title'>
     <h2>Profil Desa</h2>
     <div class='bar'></div>
   </div>
-  <div class='grid-2'>
-    <div class='panel'>
-      <span class='panel-title'>Profil Desa Pasirsalam</span>
-      <p style='font-size:13.5px;'>Desa Pasirsalam Kecamatan Mangunreja dipimpin oleh Bapak <strong>Ajang Sobihin</strong> dibantu Bapak <strong>Hendrawan Sutardi</strong> sebagai Sekretaris Desa.</p>
-      <p style='font-size:13.5px;'>Desa Pasirsalam terdiri dari <strong>6 kedusunan</strong>: Dusun Sangali, Dusun Barukai, Dusun Cibogo, Dusun Pasirsalam, Dusun Cikeler, dan Dusun Sukalebar &#8212; dengan 6 RW dan 33 RT.</p>
-      <p style='font-size:13.5px;'><a href='/p/profil-desa.html'>&#8594; Selengkapnya</a></p>
-    </div>
-    <div class='panel'>
-      <span class='panel-title'>Kepala Desa</span>
-      <div class='kades-wrap' style='box-shadow:none;padding:0;'>
-        <div class='photo'></div>
-        <div>
-          <h3>AJANG SOBIHIN</h3>
-          <div class='role'>Kepala Desa Pasirsalam</div>
-          <blockquote>&#8220;Melalui website ini, pemerintah desa berkomitmen menjalin komunikasi dan transparansi publik kepada seluruh warga Desa Pasirsalam.&#8221;</blockquote>
-        </div>
-      </div>
-    </div>
-  </div>
+  <b:section class='panel profil-widget' id='profil-section' maxwidgets='2' showaddelement='yes'>
+    <b:widget id='HTML10' locked='false' title='Profil Desa Pasirsalam' type='HTML' version='2'>
+      <b:widget-settings>
+        <b:widget-setting name='content'>&lt;h3 style="color:#1F5FA8"&gt;Kepala Desa Pasirsalam&lt;/h3&gt;&lt;p&gt;Desa Pasirsalam Kecamatan Mangunreja dipimpin oleh Bapak &lt;strong&gt;Ajang Sobihin&lt;/strong&gt; dibantu Bapak &lt;strong&gt;Hendrawan Sutardi&lt;/strong&gt; sebagai Sekretaris Desa.&lt;/p&gt;&lt;p&gt;Desa Pasirsalam terdiri dari &lt;strong&gt;6 kedusunan&lt;/strong&gt; yaitu Dusun Sangali, Dusun Barukai, Dusun Cibogo, Dusun Pasirsalam, Dusun Cikeler, dan Dusun Sukalebar, serta terdiri dari 6 RW dan 33 RT.&lt;/p&gt;</b:widget-setting>
+      </b:widget-settings>
+    </b:widget>
+  </b:section>
 </section>
-
-<!-- JUDUL BERITA TERBARU -->
-<section class='container' id='berita'>
-  <div class='section-title'>
-    <h2>Berita Terbaru</h2>
-    <div class='bar'></div>
-  </div>
-</section>
-
 </b:if>
 
-<!-- ============ WIDGET BLOG TUNGGAL (beranda: slider+daftar; halaman/artikel: isi penuh) ============ -->
-<div class='container' style='margin-top: 26px;'>
+<!-- ====== STATISTIK (WIDGET - edit lewat Tata Letak) ====== -->
+<b:if cond='data:view.isHomepage'>
+<section class='container' id='statistik'>
+  <div class='section-title'>
+    <h2>Infografis Data Statistik Desa Pasirsalam</h2>
+    <div class='bar'></div>
+  </div>
+  <b:section class='panel statistik-widget' id='statistik-section' maxwidgets='2' showaddelement='yes'>
+    <b:widget id='HTML20' locked='false' title='Data Statistik Desa' type='HTML' version='2'>
+      <b:widget-settings>
+        <b:widget-setting name='content'>&lt;div class="info-row"&gt;&lt;div class="info-card"&gt;&lt;h3&gt;6&lt;/h3&gt;&lt;p&gt;Jumlah Dusun&lt;/p&gt;&lt;/div&gt;&lt;div class="info-card"&gt;&lt;h3&gt;6&lt;/h3&gt;&lt;p&gt;Jumlah RW&lt;/p&gt;&lt;/div&gt;&lt;div class="info-card"&gt;&lt;h3&gt;33&lt;/h3&gt;&lt;p&gt;Jumlah RT&lt;/p&gt;&lt;/div&gt;&lt;div class="info-card"&gt;&lt;h3&gt;5.982&lt;/h3&gt;&lt;p&gt;Jumlah KK&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="stats-band"&gt;&lt;div class="container"&gt;&lt;div class="stats-grid"&gt;&lt;div class="stat-box"&gt;&lt;h3&gt;2.992&lt;/h3&gt;&lt;p&gt;Laki-Laki&lt;/p&gt;&lt;/div&gt;&lt;div class="stat-box"&gt;&lt;h3&gt;2.991&lt;/h3&gt;&lt;p&gt;Perempuan&lt;/p&gt;&lt;/div&gt;&lt;div class="stat-box"&gt;&lt;h3&gt;5.983&lt;/h3&gt;&lt;p&gt;Penduduk&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Pekerjaan mayoritas:&lt;/strong&gt; 603 warga mengurus rumah tangga.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Pendidikan terakhir mayoritas:&lt;/strong&gt; 937 tamat SD / sederajat.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Kelompok usia mayoritas:&lt;/strong&gt; 361 warga lansia awal (46-55 tahun).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Kondisi kesehatan:&lt;/strong&gt; &lt;span class="health-badge"&gt;Meningkat&lt;/span&gt;&lt;/p&gt;</b:widget-setting>
+      </b:widget-settings>
+    </b:widget>
+  </b:section>
+</section>
+</b:if>
+
+<!-- ====== BERITA + SIDEBAR (halaman tunggal tampil bersih tanpa section beranda) ====== -->
+<section class='container content-split' id='berita'>
   <div class='panel'>
     <b:if cond='data:view.isHomepage'>
-      <span class='panel-title'>&#128240; BERITA TERBARU</span>
+      <h3 class='panel-title'>&#128240; BERITA TERBARU</h3>
     </b:if>
     <b:section class='blog-posts' id='main' showaddelement='no'>
       <b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog' version='2'>
@@ -295,42 +298,44 @@ footer.site-footer .copy span { color: var(--gold); }
             <b:loop values='data:posts' var='post'>
               <article class='post-full'>
                 <h4><data:post.title/></h4>
-                <span class='meta'><data:post.date/></span>
+                <div class='meta'><data:post.date/></div>
                 <div class='post-body'><data:post.body/></div>
               </article>
             </b:loop>
           <b:else/>
-            <div id='featured-slider' style='display:none;'>
-              <div class='slider-viewport'>
-                <div class='slider-track'>
-                  <b:loop values='data:posts' var='post'>
-                    <a class='slide' expr:href='data:post.url'>
-                      <div class='slide-img'>
-                        <b:if cond='data:post.featuredImage'>
-                          <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 600, "16:9")'/>
-                        <b:else/>
-                          <div class='slide-bg'>
-                            <div class='slide-bg-inner'>
-                              <div class='bg-icon'>&#127956;</div>
-                              <div class='bg-name'>DESA PASIRSALAM</div>
-                              <div class='bg-sub'>KEC. MANGUNREJA</div>
+            <b:if cond='data:view.isHomepage'>
+              <div id='featured-slider' style='display:none;'>
+                <div class='slider-viewport'>
+                  <div class='slider-track'>
+                    <b:loop values='data:posts' var='post'>
+                      <a class='slide' expr:href='data:post.url'>
+                        <div class='slide-img'>
+                          <b:if cond='data:post.featuredImage'>
+                            <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 600, "16:9")'/>
+                          <b:else/>
+                            <div class='slide-bg'>
+                              <div class='slide-bg-inner'>
+                                <div class='bg-icon'>&#127956;</div>
+                                <div class='bg-name'>DESA PASIRSALAM</div>
+                                <div class='bg-sub'>KEC. MANGUNREJA</div>
+                              </div>
                             </div>
-                          </div>
-                        </b:if>
-                      </div>
-                      <div class='slide-info'>
-                        <span class='slide-tag'>BERITA</span>
-                        <h3><data:post.title/></h3>
-                        <span class='slide-date'><data:post.date/></span>
-                      </div>
-                    </a>
-                  </b:loop>
+                          </b:if>
+                        </div>
+                        <div class='slide-info'>
+                          <span class='slide-tag'>BERITA</span>
+                          <h3><data:post.title/></h3>
+                          <span class='slide-date'><data:post.date/></span>
+                        </div>
+                      </a>
+                    </b:loop>
+                  </div>
+                  <div class='slider-dots'></div>
+                  <button class='slider-arrow prev' type='button' onclick='sliderPrev()'>&#10094;</button>
+                  <button class='slider-arrow next' type='button' onclick='sliderNext()'>&#10095;</button>
                 </div>
-                <div class='slider-dots'></div>
-                <button class='slider-arrow prev' type='button' onclick='sliderPrev()'>&#10094;</button>
-                <button class='slider-arrow next' type='button' onclick='sliderNext()'>&#10095;</button>
               </div>
-            </div>
+            </b:if>
             <b:loop values='data:posts' var='post'>
               <article class='post-item'>
                 <b:if cond='data:post.featuredImage'>
@@ -344,7 +349,7 @@ footer.site-footer .copy span { color: var(--gold); }
               </article>
             </b:loop>
           </b:if>
-          <div class='pagination'>
+          <div style='margin-top:14px;text-align:center;'>
             <b:if cond='data:newerPageUrl'>
               <a expr:href='data:newerPageUrl'>&#8592; Sebelumnya</a>
             </b:if>
@@ -371,14 +376,6 @@ footer.site-footer .copy span { color: var(--gold); }
               if (w <= 780) return 2;
               return 3;
             }
-            function show(n){
-              idx = (n + pages) % pages;
-              track.style.transform = 'translateX(-' + (idx * 100) + '%)';
-              var dots = dotsWrap.children;
-              for (var i = 0; i < dots.length; i++) {
-                dots[i].className = 'dot' + (i === idx ? ' active' : '');
-              }
-            }
             function buildDots(){
               perView = calcPerView();
               pages = Math.ceil(cards.length / perView);
@@ -394,11 +391,23 @@ footer.site-footer .copy span { color: var(--gold); }
               }
               show(0);
             }
+            function show(n){
+              idx = (n + pages) % pages;
+              track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+              var dots = dotsWrap.children;
+              for (var i = 0; i < dots.length; i++) {
+                dots[i].className = 'dot' + (i === idx ? ' active' : '');
+              }
+            }
             window.sliderShow = function(n){ show(n); };
             window.sliderPrev = function(){ show(idx - 1); };
             window.sliderNext = function(){ show(idx + 1); };
             function auto(){ timer = setInterval(function(){ show(idx + 1); }, 5000); }
-            window.addEventListener('resize', function(){ clearInterval(timer); buildDots(); auto(); });
+            window.addEventListener('resize', function(){
+              clearInterval(timer);
+              buildDots();
+              auto();
+            });
             buildDots();
             auto();
           })();
@@ -408,63 +417,84 @@ footer.site-footer .copy span { color: var(--gold); }
       </b:widget>
     </b:section>
   </div>
-</div>
 
-<!-- ============ SECTION BERANDA LANJUTAN ============ -->
-<b:if cond='data:view.isHomepage'>
-
-<!-- TELP PENTING + PETA (grid seragam) -->
-<section class='container'>
-  <div class='grid-2'>
-    <div class='panel'>
-      <span class='panel-title'>&#128222; Telp Penting</span>
-      <table class='phone-table'>
-        <tr><th>Nama Instansi</th><th>Telepon</th></tr>
-        <tr><td>Kantor Desa</td><td>----------</td></tr>
-        <tr><td>Kepala Desa</td><td>----------</td></tr>
-        <tr><td>Bidan Desa</td><td>----------</td></tr>
-        <tr><td>Babinsa Desa</td><td>----------</td></tr>
-        <tr><td>Linmas Desa</td><td>----------</td></tr>
-      </table>
+  <b:if cond='data:view.isHomepage'>
+  <aside>
+    <div class='panel' id='sidebar-panel'>
+    <b:section class='sidebar' id='sidebar' showaddelement='yes'>
+      <b:widget id='HTML30' locked='false' title='Telp Penting' type='HTML' version='2'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>&lt;table class="phone-table"&gt;&lt;tr&gt;&lt;th&gt;Nama Instansi&lt;/th&gt;&lt;th&gt;Telepon&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Kantor Desa&lt;/td&gt;&lt;td&gt;----------&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Bidan Desa&lt;/td&gt;&lt;td&gt;----------&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Babinsa Desa&lt;/td&gt;&lt;td&gt;----------&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Linmas Desa&lt;/td&gt;&lt;td&gt;----------&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</b:widget-setting>
+        </b:widget-settings>
+      </b:widget>
+      <b:widget id='HTML31' locked='false' title='Map Desa' type='HTML' version='2'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>&lt;iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15826.5370137778!2d108.06767954526612!3d-7.394815525605253!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f556f55cde639%3A0x65f9c738c6116aef!2sKantor%20Desa%20Pasirsalam!5e0!3m2!1sid!2sid!4v1796703422263!5m2!1sid!2sid" width="100%" height="280" style="border:0;border-radius:8px;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"&gt;&lt;/iframe&gt;</b:widget-setting>
+        </b:widget-settings>
+      </b:widget>
+    </b:section>
     </div>
-    <div class='panel'>
-      <span class='panel-title'>&#128506; Map Desa</span>
-      <iframe src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15826.5370137778!2d108.06767954526612!3d-7.394815525605253!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f556f55cde639%3A0x65f9c738c6116aef!2sKantor%20Desa%20Pasirsalam!5e0!3m2!1sid!2sid!4v1796703422263!5m2!1sid!2sid' style='width:100%;height:280px;border:0;border-radius:8px;display:block;' allowfullscreen='' loading='lazy' referrerpolicy='strict-origin-when-cross-origin'></iframe>
+  </aside>
+  </b:if>
+</section>
+
+<!-- ====== FORM KONTAK (otomatis muncul hanya di halaman "Kontak Desa") ====== -->
+<b:if cond='data:blog.pageName == "Kontak"'>
+<section class='container' id='kontak-form'>
+  <div class='section-title'>
+    <h2>Kirim Pesan</h2>
+    <div class='bar'></div>
+  </div>
+  <b:section class='panel kontak-form-widget' id='kontak-form-section' maxwidgets='1' showaddelement='yes'>
+    <b:widget id='ContactForm1' locked='false' title='Formulir Kontak Desa' type='ContactForm' version='2'/>
+  </b:section>
+</section>
+</b:if>
+
+<!-- KEPALA DESA (hanya tampil di beranda) -->
+<b:if cond='data:view.isHomepage'>
+<section class='container'>
+  <div class='kades-wrap'>
+    <div class='photo'></div>
+    <div>
+      <h3>AJANG SOBIHIN</h3>
+      <div class='role'>Kepala Desa Pasirsalam</div>
+      <blockquote>&#8220;Melalui website ini, pemerintah desa berkomitmen menjalin komunikasi dan transparansi publik kepada seluruh warga Desa Pasirsalam.&#8221;</blockquote>
     </div>
   </div>
 </section>
 
-<!-- PERANGKAT DESA (edit nama di sini) -->
+<!-- ====== PERANGKAT DESA (WIDGET - edit lewat Tata Letak) ====== -->
 <section class='container' id='aparatur'>
   <div class='section-title'>
     <h2>Perangkat Desa</h2>
     <div class='bar'></div>
   </div>
-  <div class='grid-3' style='margin-bottom:18px;'>
-    <div class='person-card'><div class='ava'></div><h4>Ajang Sobihin</h4><p>Kepala Desa</p></div>
-    <div class='person-card'><div class='ava'></div><h4>Hendrawan Sutardi</h4><p>Sekretaris Desa</p></div>
-    <div class='person-card'><div class='ava'></div><h4>Nama Perangkat</h4><p>Kasi Pemerintahan</p></div>
-    <div class='person-card'><div class='ava'></div><h4>Nama Perangkat</h4><p>Kaur Umum</p></div>
-    <div class='person-card'><div class='ava'></div><h4>Nama Perangkat</h4><p>Kasi Kesejahteraan</p></div>
-    <div class='person-card'><div class='ava'></div><h4>Nama Perangkat</h4><p>Kaur Keuangan</p></div>
-  </div>
+  <b:section class='panel aparatur-widget' id='aparatur-section' maxwidgets='2' showaddelement='yes'>
+    <b:widget id='HTML40' locked='false' title='Daftar Perangkat Desa' type='HTML' version='2'>
+      <b:widget-settings>
+        <b:widget-setting name='content'>&lt;div class="people-grid"&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Ajang Sobihin&lt;/h4&gt;&lt;p&gt;Kepala Desa&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Hendrawan Sutardi&lt;/h4&gt;&lt;p&gt;Sekretaris Desa&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Nama Perangkat&lt;/h4&gt;&lt;p&gt;Kasi Pemerintahan&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Nama Perangkat&lt;/h4&gt;&lt;p&gt;Kaur Umum&lt;/p&gt;&lt;/div&gt;&lt;div class="person-card"&gt;&lt;div class="ava"&gt;&lt;/div&gt;&lt;h4&gt;Nama Perangkat&lt;/h4&gt;&lt;p&gt;Kasi Kesejahteraan&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</b:widget-setting>
+      </b:widget-settings>
+    </b:widget>
+  </b:section>
 </section>
-
 </b:if>
 
-<!-- FORM KONTAK (hanya muncul di halaman "Kontak") -->
-<b:if cond='data:blog.pageName == "Kontak"'>
-<div class='container'>
+<!-- ====== KONTAK (WIDGET - edit lewat Tata Letak) ====== -->
+<b:if cond='data:view.isHomepage'>
+<section class='container' id='kontak'>
   <div class='section-title'>
-    <h2>Kirim Pesan</h2>
+    <h2>Kontak Desa</h2>
     <div class='bar'></div>
   </div>
-  <div class='panel'>
-    <b:section class='kontak-form' id='kontak-form-section' maxwidgets='1' showaddelement='yes'>
-      <b:widget id='ContactForm1' locked='false' title='Formulir Kontak Desa' type='ContactForm' version='2'/>
-    </b:section>
-  </div>
-</div>
+  <b:section class='panel kontak-widget' id='kontak-section' maxwidgets='2' showaddelement='yes'>
+    <b:widget id='HTML50' locked='false' title='Kontak dan Alamat' type='HTML' version='2'>
+      <b:widget-settings>
+        <b:widget-setting name='content'>&lt;p&gt;&lt;strong&gt;Kantor Desa Pasirsalam&lt;/strong&gt;&lt;br/&gt;Kecamatan Mangunreja, Kabupaten Tasikmalaya&lt;br/&gt;Jawa Barat, Kode Pos 46462&lt;br/&gt;Telepon: ----------&lt;br/&gt;Email: ----------&lt;/p&gt;</b:widget-setting>
+      </b:widget-settings>
+    </b:widget>
+  </b:section>
+</section>
 </b:if>
 
 <!-- FOOTER -->
@@ -479,8 +509,8 @@ footer.site-footer .copy span { color: var(--gold); }
       <p style='font-size:13px;'><a href='/p/profil-desa.html'>Profil Desa</a><br/><a href='/p/statistik-desa.html'>Statistik Desa</a><br/><a href='/p/perangkat-desa.html'>Perangkat Desa</a><br/><a href='/p/kontak.html'>Kontak</a></p>
     </div>
     <div>
-      <h4>Kontak</h4>
-      <p style='font-size:13px;'>Kantor Desa Pasirsalam<br/>Kec. Mangunreja, Kab. Tasikmalaya<br/>Kode Pos 46462</p>
+      <h4>Halaman</h4>
+      <p style='font-size:13px;'>Kelola halaman tambahan melalui menu <b>Halaman</b> di dashboard Blogger.</p>
     </div>
   </div>
   <div class='copy'>&#169; <data:blog.title/> &#8212; <span>Sukapura Ngadaun Ngora</span> | Kabupaten Tasikmalaya</div>
