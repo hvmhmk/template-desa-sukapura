@@ -310,7 +310,7 @@ footer.site-footer .copy span { color: var(--gold); }
       </b:widget>
       <b:widget id='HTML31' locked='false' title='Map Desa' type='HTML' version='2'>
         <b:widget-settings>
-          <b:widget-setting name='content'>&lt;div style="background:#F4F5F7;border-radius:8px;height:200px;display:flex;align-items:center;justify-content:center;color:#999;font-size:13px;"&gt;Ganti dengan embed Google Maps&lt;/div&gt;</b:widget-setting>
+          <b:widget-setting name='content'>&lt;iframe src="https://maps.google.com/maps?q=Desa%20Pasirsalam%2C%20Mangunreja%2C%20Kabupaten%20Tasikmalaya&amp;output=embed" width="100%" height="280" style="border:0;border-radius:8px;" loading="lazy" allowfullscreen&gt;&lt;/iframe&gt;</b:widget-setting>
         </b:widget-settings>
       </b:widget>
     </b:section>
