@@ -175,7 +175,7 @@ footer.site-footer .copy span { color: var(--gold); }
         <li><a href='/p/profil-desa.html'>Profil</a></li>
         <li><a href='/p/statistik-desa.html'>Statistik</a></li>
         <li><a href='#berita'>Berita</a></li>
-        <li><a href='#aparatur'>Aparatur</a></li>
+        <li><a href='/p/aparatur-desa.html'>Aparatur</a></li>
         <li><a href='#kontak'>Kontak</a></li>
       </ul>
     </nav>
