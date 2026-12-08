@@ -145,7 +145,17 @@ table.phone-table tr:nth-child(even) { background: var(--gray); }
 .slide.active { display: block; animation: slideFade .7s; }
 @keyframes slideFade { from { opacity: .25; } to { opacity: 1; } }
 .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.slide-bg { width: 100%; height: 100%; background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%); }
+.slide-bg { width: 100%; height: 100%; background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 45%, var(--blue) 100%); position: relative; overflow: hidden; }
+.slide-bg::before { content: ''; position: absolute; width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,.08); top: -60px; right: -40px; }
+.slide-bg::after { content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%; background: rgba(230,168,23,.18); bottom: -110px; left: -70px; }
+.slide-bg-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; z-index: 2; }
+.slide-bg-inner .bg-icon { font-size: 44px; margin-bottom: 8px; }
+.slide-bg-inner .bg-name { font-size: 22px; font-weight: 700; letter-spacing: 2px; }
+.slide-bg-inner .bg-sub { font-size: 12px; color: var(--gold-light); letter-spacing: 1px; margin-top: 4px; }
+.slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 6; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.85); color: var(--black); border: 0; font-size: 15px; line-height: 30px; text-align: center; cursor: pointer; user-select: none; transition: .2s; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.slider-arrow:hover { background: var(--gold); }
+.slider-arrow.prev { left: 10px; }
+.slider-arrow.next { right: 10px; }
 .slide-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 46px 22px 18px; background: linear-gradient(transparent, rgba(0,0,0,.78)); color: #fff; text-decoration: none; display: block; }
 .slide-tag { display: inline-block; background: var(--gold); color: var(--black); font-size: 11px; font-weight: 700; padding: 2px 12px; border-radius: 12px; margin-bottom: 6px; letter-spacing: 1px; }
 .slide-caption h3 { font-size: 19px; margin-bottom: 2px; line-height: 1.35; }
@@ -285,7 +295,13 @@ footer.site-footer .copy span { color: var(--gold); }
                     <b:if cond='data:post.featuredImage'>
                       <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 1000, "16:9")'/>
                     <b:else/>
-                      <div class='slide-bg'></div>
+                      <div class='slide-bg'>
+                        <div class='slide-bg-inner'>
+                          <div class='bg-icon'>&#127956;</div>
+                          <div class='bg-name'>DESA PASIRSALAM</div>
+                          <div class='bg-sub'>KECAMATAN MANGUNREJA &#8212; KABUPATEN TASIKMALAYA</div>
+                        </div>
+                      </div>
                     </b:if>
                     <a class='slide-caption' expr:href='data:post.url'>
                       <span class='slide-tag'>BERITA</span>
@@ -295,6 +311,8 @@ footer.site-footer .copy span { color: var(--gold); }
                   </div>
                 </b:loop>
                 <div class='slider-dots'></div>
+                <button class='slider-arrow prev' type='button' onclick='sliderPrev()'>&#10094;</button>
+                <button class='slider-arrow next' type='button' onclick='sliderNext()'>&#10095;</button>
               </div>
             </b:if>
             <b:loop values='data:posts' var='post'>
@@ -345,7 +363,9 @@ footer.site-footer .copy span { color: var(--gold); }
               slides[idx].className += ' active';
               dotsWrap.children[idx].className = 'dot active';
             };
-            setInterval(function(){ window.sliderShow(idx + 1); }, 5000);
+            window.sliderPrev = function(){ window.sliderShow(idx - 1); };
+            window.sliderNext = function(){ window.sliderShow(idx + 1); };
+            setInterval(function(){ window.sliderNext(); }, 5000);
           })();
           //]]>
           </script>
