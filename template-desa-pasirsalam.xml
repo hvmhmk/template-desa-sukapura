@@ -185,7 +185,7 @@ footer.site-footer .copy span { color: var(--gold); }
         <li><a href='/p/statistik-desa.html'>Statistik</a></li>
         <li><a href='#berita'>Berita</a></li>
         <li><a href='/p/perangkat-desa.html'>Perangkat Desa</a></li>
-        <li><a href='/p/kontak-desa.html'>Kontak</a></li>
+        <li><a href='/p/kontak.html'>Kontak</a></li>
       </ul>
     </nav>
   </div>
@@ -339,7 +339,7 @@ footer.site-footer .copy span { color: var(--gold); }
 </section>
 
 <!-- ====== FORM KONTAK (otomatis muncul hanya di halaman "Kontak Desa") ====== -->
-<b:if cond='data:blog.pageName == "Kontak Desa"'>
+<b:if cond='data:blog.pageName == "Kontak"'>
 <section class='container' id='kontak-form'>
   <div class='section-title'>
     <h2>Kirim Pesan</h2>
@@ -406,7 +406,7 @@ footer.site-footer .copy span { color: var(--gold); }
     </div>
     <div>
       <h4>Tautan</h4>
-      <p style='font-size:13px;'><a href='/p/profil-desa.html'>Profil Desa</a><br/><a href='/p/statistik-desa.html'>Statistik Desa</a><br/><a href='/p/perangkat-desa.html'>Perangkat Desa</a><br/><a href='/p/kontak-desa.html'>Kontak</a></p>
+      <p style='font-size:13px;'><a href='/p/profil-desa.html'>Profil Desa</a><br/><a href='/p/statistik-desa.html'>Statistik Desa</a><br/><a href='/p/perangkat-desa.html'>Perangkat Desa</a><br/><a href='/p/kontak.html'>Kontak</a></p>
     </div>
     <div>
       <h4>Halaman</h4>
