@@ -139,6 +139,22 @@ table.phone-table tr:nth-child(even) { background: var(--gray); }
 .person-card h4 { font-size: 14px; color: var(--black); }
 .person-card p { font-size: 12px; color: var(--blue); }
 
+/* SLIDER BERITA */
+#featured-slider { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.14); background: var(--gray); }
+.slide { display: none; position: relative; height: 360px; cursor: pointer; }
+.slide.active { display: block; animation: slideFade .7s; }
+@keyframes slideFade { from { opacity: .25; } to { opacity: 1; } }
+.slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide-bg { width: 100%; height: 100%; background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%); }
+.slide-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 46px 22px 18px; background: linear-gradient(transparent, rgba(0,0,0,.78)); color: #fff; text-decoration: none; display: block; }
+.slide-tag { display: inline-block; background: var(--gold); color: var(--black); font-size: 11px; font-weight: 700; padding: 2px 12px; border-radius: 12px; margin-bottom: 6px; letter-spacing: 1px; }
+.slide-caption h3 { font-size: 19px; margin-bottom: 2px; line-height: 1.35; }
+.slide-date { font-size: 12.5px; color: var(--gold-light); }
+.slider-dots { position: absolute; top: 14px; right: 16px; z-index: 5; }
+.slider-dots .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.55); margin-left: 6px; cursor: pointer; transition: .2s; }
+.slider-dots .dot.active { background: var(--gold); transform: scale(1.25); }
+@media (max-width: 600px) { .slide { height: 220px; } .slide-caption h3 { font-size: 15px; } }
+
 /* KONTAK FORM */
 .contact-form-name, .contact-form-email, .contact-form-email-message { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 14px; margin-bottom: 10px; background: #fff; }
 .contact-form-email-message { height: 130px; resize: vertical; }
@@ -207,7 +223,10 @@ footer.site-footer .copy span { color: var(--gold); }
 </section>
 </b:if>
 
-<!-- ====== PROFIL (WIDGET - edit lewat Tata Letak; hanya tampil di beranda) ====== -->
+<!-- SLOT SLIDER (slider berita dipindah ke sini oleh script) -->
+<b:if cond='data:view.isHomepage'>
+<div class='container' id='slider-slot' style='margin-top: 26px;'></div>
+</b:if>
 <b:if cond='data:view.isHomepage'>
 <section class='container'>
   <div class='section-title'>
@@ -259,6 +278,25 @@ footer.site-footer .copy span { color: var(--gold); }
               </article>
             </b:loop>
           <b:else/>
+            <b:if cond='data:view.isHomepage'>
+              <div id='featured-slider' style='display:none;'>
+                <b:loop values='data:posts' var='post'>
+                  <div class='slide' expr:data-url='data:post.url'>
+                    <b:if cond='data:post.featuredImage'>
+                      <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 1000, "16:9")'/>
+                    <b:else/>
+                      <div class='slide-bg'></div>
+                    </b:if>
+                    <a class='slide-caption' expr:href='data:post.url'>
+                      <span class='slide-tag'>BERITA</span>
+                      <h3><data:post.title/></h3>
+                      <span class='slide-date'><data:post.date/></span>
+                    </a>
+                  </div>
+                </b:loop>
+                <div class='slider-dots'></div>
+              </div>
+            </b:if>
             <b:loop values='data:posts' var='post'>
               <article class='post-item'>
                 <div class='thumb'></div>
@@ -278,6 +316,39 @@ footer.site-footer .copy span { color: var(--gold); }
               <a expr:href='data:olderPageUrl'>Berikutnya &#8594;</a>
             </b:if>
           </div>
+          <script>
+          //<![CDATA[
+          (function(){
+            var s = document.getElementById('featured-slider');
+            if (!s) return;
+            var slot = document.getElementById('slider-slot');
+            if (slot) { slot.appendChild(s); }
+            s.style.display = 'block';
+            var slides = s.querySelectorAll('.slide');
+            if (!slides.length) { s.style.display = 'none'; return; }
+            var dotsWrap = s.querySelector('.slider-dots');
+            var idx = 0;
+            for (var i = 0; i < slides.length; i++) {
+              (function(n){
+                var d = document.createElement('span');
+                d.className = 'dot' + (n === 0 ? ' active' : '');
+                d.setAttribute('onclick', 'sliderShow(' + n + ')');
+                dotsWrap.appendChild(d);
+                slides[n].setAttribute('onclick', "location.href=this.dataset.url");
+              })(i);
+            }
+            slides[0].className += ' active';
+            window.sliderShow = function(n){
+              slides[idx].className = slides[idx].className.replace(' active', '');
+              dotsWrap.children[idx].className = 'dot';
+              idx = (n + slides.length) % slides.length;
+              slides[idx].className += ' active';
+              dotsWrap.children[idx].className = 'dot active';
+            };
+            setInterval(function(){ window.sliderShow(idx + 1); }, 5000);
+          })();
+          //]]>
+          </script>
         </b:includable>
       </b:widget>
     </b:section>
